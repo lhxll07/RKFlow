@@ -1,0 +1,21 @@
+diff --git a/ggml/src/ggml-cpu/arch/arm/repack.cpp b/ggml/src/ggml-cpu/arch/arm/repack.cpp
+--- a/ggml/src/ggml-cpu/arch/arm/repack.cpp
++++ b/ggml/src/ggml-cpu/arch/arm/repack.cpp
+@@ -5100,9 +5100,14 @@ void ggml_gemm_q8_0_4x4_q8_0(int                        n,
+     UNUSED(blocklen);
+ 
+ #if defined(__aarch64__) && defined(__ARM_NEON) && defined(__ARM_FEATURE_DOTPROD)
+-    for (int y = 0; y < nr / 4; y++) {
+-        const block_q8_0x4 * a_ptr = (const block_q8_0x4 *) vy + (y * nb);
+-        for (int x = 0; x < nc / ncols_interleaved; x++) {
++    const bool reuse_pair = nr == 8;
++    const int outer_tiles = reuse_pair ? nc / ncols_interleaved : nr / 4;
++    const int inner_tiles = reuse_pair ? nr / 4 : nc / ncols_interleaved;
++    for (int outer = 0; outer < outer_tiles; outer++) {
++        for (int inner = 0; inner < inner_tiles; inner++) {
++            const int y = reuse_pair ? inner : outer;
++            const int x = reuse_pair ? outer : inner;
++            const block_q8_0x4 * a_ptr = (const block_q8_0x4 *) vy + (y * nb);
+             const block_q8_0x4 * b_ptr = (const block_q8_0x4 *) vx + (x * nb);
+ 
+             float32x4_t sumf[4];

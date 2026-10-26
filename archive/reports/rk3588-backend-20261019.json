@@ -1,0 +1,1594 @@
+{
+  "schema_version": 1,
+  "date_local": "2026-10-19T01:36:39.876814+08:00",
+  "platform": "Radxa ROCK 5T / RK3588",
+  "kernel": "6.1.115-vendor-rk35xx",
+  "rknpu_driver": "0.9.8",
+  "llama_cpp_revision": "23b0202a189c44a54625aadcb37a946dd1d6278d",
+  "iwagumi_revision": "8fafdbd28cce6eabb0ec2072bb549beb1035a141",
+  "default_patches": [
+    "ggml-rk3588-concat.patch"
+  ],
+  "optional_experimental_patches": [
+    "ggml-rk3588-gdn.patch"
+  ],
+  "quality_scope": "Baseline/candidate equality at unchanged quantization, not FP16 quality equivalence or all-GGUF model validation.",
+  "full_model_scope": "Qwen3.5-0.8B language-only Q8_0/Q4_0; W8A8 sidecar for admitted hybrid prefill matrices.",
+  "board_state_after_tests": {
+    "governors_restored": true,
+    "cpu_policy_0_4_6": [
+      "ondemand",
+      "ondemand",
+      "ondemand"
+    ],
+    "npu_governor": "rknpu_ondemand",
+    "thermal_controls_unchanged": true,
+    "verified_at_local": "2026-10-19T01:33:27+08:00"
+  },
+  "experiments": {
+    "concat_q8_hybrid": {
+      "interpretation": "CONCAT only, non-KleidiAI CPU backend plus real NPU prefill.",
+      "accepted": true,
+      "raw_report": "gui/runs/rk3588-backend-20261019/fresh-q8-hybrid/raw/report.json",
+      "raw_report_sha256": "61584683ae1b0c08df0689b86168fe1c40c5f665e71cc3d6b8ea0f077ec89686",
+      "context": 1152,
+      "new_tokens": 16,
+      "rounds_per_process": 3,
+      "warmups_per_process": 1,
+      "order": [
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline"
+      ],
+      "all_tokens_equal_including_warmups": true,
+      "model_sha256": "a7832f712a50ecae78d1495149c9fac8ac67fed8cb12791f84e3b31baad22182",
+      "case_sha256": "0f48dea0881b906a97b36b4d27c79827ba6e360c4d8a30bc227c3e47d7985e62",
+      "cpu_module_sha256": {
+        "baseline": "225a1b5c36a13b73772e668ef15820f9135c178e0d351870376445734a787e3f",
+        "candidate": "531e98ef2d637bee8f96e15572a826b6bffd49c8159be59c979e1e47c16fc04a"
+      },
+      "official_runtime_mapped": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "npu_routing": [
+        {
+          "eligible": 3500,
+          "admitted": 3500,
+          "offloaded": 3500,
+          "submit_chunks": 44136,
+          "real_submits": 3500,
+          "cpu_fallback": 0
+        },
+        {
+          "eligible": 3500,
+          "admitted": 3500,
+          "offloaded": 3500,
+          "submit_chunks": 44136,
+          "real_submits": 3500,
+          "cpu_fallback": 0
+        },
+        {
+          "eligible": 3500,
+          "admitted": 3500,
+          "offloaded": 3500,
+          "submit_chunks": 44136,
+          "real_submits": 3500,
+          "cpu_fallback": 0
+        },
+        {
+          "eligible": 3500,
+          "admitted": 3500,
+          "offloaded": 3500,
+          "submit_chunks": 44136,
+          "real_submits": 3500,
+          "cpu_fallback": 0
+        }
+      ],
+      "sensors": {
+        "max_temperature_c": 65.615,
+        "peak_sampled_rss_kib": 2686220,
+        "cpu4_freq": [
+          2256000
+        ],
+        "cpu6_freq": [
+          2304000
+        ],
+        "npu_freq": [
+          1000000000
+        ]
+      },
+      "summary": {
+        "input512_variant0": {
+          "baseline": {
+            "count": 6,
+            "input_tokens": 512,
+            "ttft_ms": {
+              "median": 2190.8900000000003,
+              "min": 2189.59,
+              "max": 2226.13
+            },
+            "decode_events_tps": {
+              "median": 20.8703,
+              "min": 20.6176,
+              "max": 20.9942
+            },
+            "wall_ms": {
+              "median": 2909.02,
+              "min": 2905.26,
+              "max": 2948.13
+            }
+          },
+          "candidate": {
+            "count": 6,
+            "input_tokens": 512,
+            "ttft_ms": {
+              "median": 1943.745,
+              "min": 1942.46,
+              "max": 1989.51
+            },
+            "decode_events_tps": {
+              "median": 21.3726,
+              "min": 21.0835,
+              "max": 21.8233
+            },
+            "wall_ms": {
+              "median": 2653.665,
+              "min": 2632.73,
+              "max": 2691.71
+            }
+          },
+          "speedup": {
+            "ttft": 1.127148880125737,
+            "decode": 1.0240676942832636,
+            "wall": 1.0962272931963906
+          }
+        },
+        "input64_variant0": {
+          "baseline": {
+            "count": 6,
+            "input_tokens": 64,
+            "ttft_ms": {
+              "median": 294.17100000000005,
+              "min": 285.449,
+              "max": 296.756
+            },
+            "decode_events_tps": {
+              "median": 21.122500000000002,
+              "min": 20.7228,
+              "max": 21.1957
+            },
+            "wall_ms": {
+              "median": 1003.9200000000001,
+              "min": 995.105,
+              "max": 1020.6
+            }
+          },
+          "candidate": {
+            "count": 6,
+            "input_tokens": 64,
+            "ttft_ms": {
+              "median": 287.4085,
+              "min": 284.05,
+              "max": 290.928
+            },
+            "decode_events_tps": {
+              "median": 21.6049,
+              "min": 21.3549,
+              "max": 22.0245
+            },
+            "wall_ms": {
+              "median": 983.3005,
+              "min": 965.111,
+              "max": 987.863
+            }
+          },
+          "speedup": {
+            "ttft": 1.0235292275628594,
+            "decode": 1.022838205704817,
+            "wall": 1.0209696832250161
+          }
+        }
+      }
+    },
+    "concat_q4_cpu": {
+      "interpretation": "CONCAT only, non-KleidiAI CPU-only.",
+      "accepted": true,
+      "raw_report": "gui/runs/rk3588-backend-20261019/fresh-q4-cpu/raw/report.json",
+      "raw_report_sha256": "81367747e7818033479c39fde2be5a8d69df6a4b218732769b6d41e31b13eab5",
+      "context": 1152,
+      "new_tokens": 16,
+      "rounds_per_process": 3,
+      "warmups_per_process": 1,
+      "order": [
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline"
+      ],
+      "all_tokens_equal_including_warmups": true,
+      "model_sha256": "0918bb6fe8f733b2d92de4aed61e37e97bd4862f9d87cc11f611cdf21a23719a",
+      "case_sha256": "0f48dea0881b906a97b36b4d27c79827ba6e360c4d8a30bc227c3e47d7985e62",
+      "cpu_module_sha256": {
+        "baseline": "225a1b5c36a13b73772e668ef15820f9135c178e0d351870376445734a787e3f",
+        "candidate": "531e98ef2d637bee8f96e15572a826b6bffd49c8159be59c979e1e47c16fc04a"
+      },
+      "official_runtime_mapped": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "npu_routing": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "sensors": {
+        "max_temperature_c": 65.615,
+        "peak_sampled_rss_kib": 1102844,
+        "cpu4_freq": [
+          2256000
+        ],
+        "cpu6_freq": [
+          2304000
+        ],
+        "npu_freq": [
+          1000000000
+        ]
+      },
+      "summary": {
+        "input512_variant0": {
+          "baseline": {
+            "count": 6,
+            "input_tokens": 512,
+            "ttft_ms": {
+              "median": 2954.2349999999997,
+              "min": 2932.42,
+              "max": 3027.95
+            },
+            "decode_events_tps": {
+              "median": 28.9461,
+              "min": 27.9435,
+              "max": 29.4977
+            },
+            "wall_ms": {
+              "median": 3480.055,
+              "min": 3451.79,
+              "max": 3536.47
+            }
+          },
+          "candidate": {
+            "count": 6,
+            "input_tokens": 512,
+            "ttft_ms": {
+              "median": 2694.065,
+              "min": 2670.78,
+              "max": 2721.96
+            },
+            "decode_events_tps": {
+              "median": 29.1532,
+              "min": 28.3101,
+              "max": 29.8122
+            },
+            "wall_ms": {
+              "median": 3203.4700000000003,
+              "min": 3192.18,
+              "max": 3251.8
+            }
+          },
+          "speedup": {
+            "ttft": 1.0965715378062517,
+            "decode": 1.0071546771413074,
+            "wall": 1.0863391884425324
+          }
+        },
+        "input64_variant0": {
+          "baseline": {
+            "count": 6,
+            "input_tokens": 64,
+            "ttft_ms": {
+              "median": 358.843,
+              "min": 357.314,
+              "max": 361.096
+            },
+            "decode_events_tps": {
+              "median": 29.62725,
+              "min": 28.4664,
+              "max": 30.0641
+            },
+            "wall_ms": {
+              "median": 865.484,
+              "min": 857.775,
+              "max": 886.213
+            }
+          },
+          "candidate": {
+            "count": 6,
+            "input_tokens": 64,
+            "ttft_ms": {
+              "median": 338.0965,
+              "min": 334.338,
+              "max": 340.732
+            },
+            "decode_events_tps": {
+              "median": 30.001399999999997,
+              "min": 29.5427,
+              "max": 30.7085
+            },
+            "wall_ms": {
+              "median": 838.443,
+              "min": 823.942,
+              "max": 844.716
+            }
+          },
+          "speedup": {
+            "ttft": 1.0613626582943037,
+            "decode": 1.0126285767325687,
+            "wall": 1.032251447027407
+          }
+        }
+      }
+    },
+    "kai_q8_cpu": {
+      "interpretation": "KleidiAI on both sides; candidate CONCAT plus optional single-token GDN.",
+      "accepted": true,
+      "raw_report": "gui/runs/rk3588-backend-20261019/kai-q8-cpu/raw/report.json",
+      "raw_report_sha256": "5e856691f227033d3b9121c1507bd6015760132a0f1b77ed805ee9d615bd46cb",
+      "context": 1152,
+      "new_tokens": 16,
+      "rounds_per_process": 3,
+      "warmups_per_process": 1,
+      "order": [
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline"
+      ],
+      "all_tokens_equal_including_warmups": true,
+      "model_sha256": "a7832f712a50ecae78d1495149c9fac8ac67fed8cb12791f84e3b31baad22182",
+      "case_sha256": "0f48dea0881b906a97b36b4d27c79827ba6e360c4d8a30bc227c3e47d7985e62",
+      "cpu_module_sha256": {
+        "baseline": "1958178555aab5044663e8b5fad1c25f7829ecebef489f59c996739e183c0708",
+        "candidate": "604b7a8d286f8cf6eda21728a02daf68527cfc90297903b02c4a92225473cf07"
+      },
+      "official_runtime_mapped": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "npu_routing": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "sensors": {
+        "max_temperature_c": 65.615,
+        "peak_sampled_rss_kib": 1677468,
+        "cpu4_freq": [
+          2256000
+        ],
+        "cpu6_freq": [
+          2304000
+        ],
+        "npu_freq": [
+          1000000000
+        ]
+      },
+      "summary": {
+        "input512_variant0": {
+          "baseline": {
+            "count": 6,
+            "input_tokens": 512,
+            "ttft_ms": {
+              "median": 2318.38,
+              "min": 2279,
+              "max": 2391.82
+            },
+            "decode_events_tps": {
+              "median": 21.561300000000003,
+              "min": 19.6507,
+              "max": 21.644
+            },
+            "wall_ms": {
+              "median": 3012.625,
+              "min": 2972.03,
+              "max": 3099.04
+            }
+          },
+          "candidate": {
+            "count": 6,
+            "input_tokens": 512,
+            "ttft_ms": {
+              "median": 2049.815,
+              "min": 2038.62,
+              "max": 2084.2
+            },
+            "decode_events_tps": {
+              "median": 21.876350000000002,
+              "min": 21.7614,
+              "max": 21.9832
+            },
+            "wall_ms": {
+              "median": 2737.5950000000003,
+              "min": 2724.49,
+              "max": 2769.28
+            }
+          },
+          "speedup": {
+            "ttft": 1.1310191407517265,
+            "decode": 1.0146118276727285,
+            "wall": 1.1004640934835137
+          }
+        },
+        "input64_variant0": {
+          "baseline": {
+            "count": 6,
+            "input_tokens": 64,
+            "ttft_ms": {
+              "median": 279.8875,
+              "min": 275.79,
+              "max": 306.361
+            },
+            "decode_events_tps": {
+              "median": 21.8755,
+              "min": 21.5699,
+              "max": 21.9151
+            },
+            "wall_ms": {
+              "median": 965.9255,
+              "min": 961.727,
+              "max": 1001.78
+            }
+          },
+          "candidate": {
+            "count": 6,
+            "input_tokens": 64,
+            "ttft_ms": {
+              "median": 257.8795,
+              "min": 256.437,
+              "max": 261.835
+            },
+            "decode_events_tps": {
+              "median": 22.2222,
+              "min": 21.9345,
+              "max": 22.4222
+            },
+            "wall_ms": {
+              "median": 934.138,
+              "min": 927.177,
+              "max": 942.182
+            }
+          },
+          "speedup": {
+            "ttft": 1.0853421850127676,
+            "decode": 1.0158487805993006,
+            "wall": 1.0340286981152678
+          }
+        }
+      }
+    },
+    "kai_q4_cpu": {
+      "interpretation": "KleidiAI on both sides; candidate CONCAT plus optional single-token GDN.",
+      "accepted": true,
+      "raw_report": "gui/runs/rk3588-backend-20261019/kai-q4-cpu/raw/report.json",
+      "raw_report_sha256": "6cf8e0ebc3ad373e77be84137af9a96f28386a5befc66fb688351bd3188a945c",
+      "context": 1152,
+      "new_tokens": 16,
+      "rounds_per_process": 3,
+      "warmups_per_process": 1,
+      "order": [
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline"
+      ],
+      "all_tokens_equal_including_warmups": true,
+      "model_sha256": "0918bb6fe8f733b2d92de4aed61e37e97bd4862f9d87cc11f611cdf21a23719a",
+      "case_sha256": "0f48dea0881b906a97b36b4d27c79827ba6e360c4d8a30bc227c3e47d7985e62",
+      "cpu_module_sha256": {
+        "baseline": "1958178555aab5044663e8b5fad1c25f7829ecebef489f59c996739e183c0708",
+        "candidate": "604b7a8d286f8cf6eda21728a02daf68527cfc90297903b02c4a92225473cf07"
+      },
+      "official_runtime_mapped": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "npu_routing": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "sensors": {
+        "max_temperature_c": 65.615,
+        "peak_sampled_rss_kib": 1102952,
+        "cpu4_freq": [
+          2256000
+        ],
+        "cpu6_freq": [
+          2304000
+        ],
+        "npu_freq": [
+          1000000000
+        ]
+      },
+      "summary": {
+        "input512_variant0": {
+          "baseline": {
+            "count": 6,
+            "input_tokens": 512,
+            "ttft_ms": {
+              "median": 3013.915,
+              "min": 2956.19,
+              "max": 3104.62
+            },
+            "decode_events_tps": {
+              "median": 29.1271,
+              "min": 28.4465,
+              "max": 29.7216
+            },
+            "wall_ms": {
+              "median": 3535.435,
+              "min": 3460.88,
+              "max": 3631.93
+            }
+          },
+          "candidate": {
+            "count": 6,
+            "input_tokens": 512,
+            "ttft_ms": {
+              "median": 2716.24,
+              "min": 2706.36,
+              "max": 2768.38
+            },
+            "decode_events_tps": {
+              "median": 29.30035,
+              "min": 29.0067,
+              "max": 29.9825
+            },
+            "wall_ms": {
+              "median": 3228.875,
+              "min": 3216.53,
+              "max": 3279.21
+            }
+          },
+          "speedup": {
+            "ttft": 1.1095908314434662,
+            "decode": 1.005948068980434,
+            "wall": 1.0949432851999534
+          }
+        },
+        "input64_variant0": {
+          "baseline": {
+            "count": 6,
+            "input_tokens": 64,
+            "ttft_ms": {
+              "median": 360.262,
+              "min": 357.601,
+              "max": 369.738
+            },
+            "decode_events_tps": {
+              "median": 29.46255,
+              "min": 29.1868,
+              "max": 30.0608
+            },
+            "wall_ms": {
+              "median": 869.4035,
+              "min": 856.69,
+              "max": 883.669
+            }
+          },
+          "candidate": {
+            "count": 6,
+            "input_tokens": 64,
+            "ttft_ms": {
+              "median": 339.169,
+              "min": 337.203,
+              "max": 341.232
+            },
+            "decode_events_tps": {
+              "median": 30.40765,
+              "min": 29.6548,
+              "max": 30.8303
+            },
+            "wall_ms": {
+              "median": 832.5395000000001,
+              "min": 826.72,
+              "max": 843.541
+            }
+          },
+          "speedup": {
+            "ttft": 1.062190235546291,
+            "decode": 1.0320780108985814,
+            "wall": 1.044278980156497
+          }
+        }
+      }
+    }
+  },
+  "additional_initial_deployment_comparison": {
+    "interpretation": "Initial old deployed baseline; different output length, not pooled with fresh builds.",
+    "accepted": true,
+    "raw_report": "gui/runs/rk3588-backend-20261019/concat-q8-long/raw/report.json",
+    "raw_report_sha256": "5a6f9afffc6683bf9664f45a3fa7e11aa050a51acf5ca1043e281fdfd2a8ec3c",
+    "context": 1152,
+    "new_tokens": 8,
+    "rounds_per_process": 3,
+    "warmups_per_process": 1,
+    "order": [
+      "baseline",
+      "candidate",
+      "candidate",
+      "baseline"
+    ],
+    "all_tokens_equal_including_warmups": true,
+    "model_sha256": "a7832f712a50ecae78d1495149c9fac8ac67fed8cb12791f84e3b31baad22182",
+    "case_sha256": "1f12c2e217a1c5382030f531514c893bb82c807042ff1b21abe3e6b6030b883b",
+    "cpu_module_sha256": {
+      "baseline": "0ed2685e4e31f2aaae2fa7a4803cbdf68dc33cd5f9c436b713e9a0a5ec95fa3c",
+      "candidate": "04ea16bee32bf62e5a5912de90fa7c3d6ba99fefa7dda9bbfbb3d3b4ccdefd31"
+    },
+    "official_runtime_mapped": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "npu_routing": [
+      {
+        "eligible": 2800,
+        "admitted": 2800,
+        "offloaded": 2800,
+        "submit_chunks": 39520,
+        "real_submits": 2800,
+        "cpu_fallback": 0
+      },
+      {
+        "eligible": 2800,
+        "admitted": 2800,
+        "offloaded": 2800,
+        "submit_chunks": 39520,
+        "real_submits": 2800,
+        "cpu_fallback": 0
+      },
+      {
+        "eligible": 2800,
+        "admitted": 2800,
+        "offloaded": 2800,
+        "submit_chunks": 39520,
+        "real_submits": 2800,
+        "cpu_fallback": 0
+      },
+      {
+        "eligible": 2800,
+        "admitted": 2800,
+        "offloaded": 2800,
+        "submit_chunks": 39520,
+        "real_submits": 2800,
+        "cpu_fallback": 0
+      }
+    ],
+    "sensors": {
+      "max_temperature_c": 62.846,
+      "peak_sampled_rss_kib": 2683388,
+      "cpu4_freq": [
+        2256000
+      ],
+      "cpu6_freq": [
+        2304000
+      ],
+      "npu_freq": [
+        1000000000
+      ]
+    },
+    "summary": {
+      "input512_variant0": {
+        "baseline": {
+          "count": 6,
+          "input_tokens": 512,
+          "ttft_ms": {
+            "median": 2125.075,
+            "min": 2110.77,
+            "max": 2157.09
+          },
+          "decode_events_tps": {
+            "median": 21.3305,
+            "min": 20.8853,
+            "max": 21.7383
+          },
+          "wall_ms": {
+            "median": 2451.4750000000004,
+            "min": 2443.41,
+            "max": 2481.09
+          }
+        },
+        "candidate": {
+          "count": 6,
+          "input_tokens": 512,
+          "ttft_ms": {
+            "median": 1924.72,
+            "min": 1910.03,
+            "max": 1925.8
+          },
+          "decode_events_tps": {
+            "median": 21.7604,
+            "min": 21.3804,
+            "max": 21.891
+          },
+          "wall_ms": {
+            "median": 2245.54,
+            "min": 2231.12,
+            "max": 2252.39
+          }
+        },
+        "speedup": {
+          "ttft": 1.1040956606675256,
+          "decode": 1.0201542392348983,
+          "wall": 1.0917084532005665
+        }
+      }
+    }
+  },
+  "microbenchmarks": {
+    "warning": "Sequential microbenchmarks are not formal ABBA end-to-end timings.",
+    "concat": {
+      "cases_per_library": 186,
+      "baseline_candidate_and_kleidiai_candidate_bitwise_passed": true,
+      "selected_real_size_cases": [
+        {
+          "prefix_shape": [
+            3,
+            6144,
+            1,
+            1
+          ],
+          "tokens": 1,
+          "threads": 1,
+          "baseline_us": 48.709,
+          "candidate_us": 39.376,
+          "speedup": 1.2370225518082083
+        },
+        {
+          "prefix_shape": [
+            3,
+            6144,
+            1,
+            1
+          ],
+          "tokens": 1,
+          "threads": 4,
+          "baseline_us": 50.751,
+          "candidate_us": 12.25,
+          "speedup": 4.142938775510204
+        },
+        {
+          "prefix_shape": [
+            3,
+            6144,
+            1,
+            1
+          ],
+          "tokens": 64,
+          "threads": 1,
+          "baseline_us": 1125.85,
+          "candidate_us": 415.339,
+          "speedup": 2.7106773021555886
+        },
+        {
+          "prefix_shape": [
+            3,
+            6144,
+            1,
+            1
+          ],
+          "tokens": 64,
+          "threads": 4,
+          "baseline_us": 1356.27,
+          "candidate_us": 99.168,
+          "speedup": 13.676488383349467
+        },
+        {
+          "prefix_shape": [
+            3,
+            6144,
+            1,
+            1
+          ],
+          "tokens": 512,
+          "threads": 1,
+          "baseline_us": 106896,
+          "candidate_us": 12237.1,
+          "speedup": 8.73540299580783
+        },
+        {
+          "prefix_shape": [
+            3,
+            6144,
+            1,
+            1
+          ],
+          "tokens": 512,
+          "threads": 4,
+          "baseline_us": 108462,
+          "candidate_us": 6225.14,
+          "speedup": 17.423222610254548
+        }
+      ]
+    },
+    "gdn": {
+      "cases_per_library": 198,
+      "full_fusion_bitwise_passed": true,
+      "single_token_fusion_bitwise_passed": true,
+      "accepted_as_default": false,
+      "reason": "No stable independent kernel speedup; retain opt-in only.",
+      "all_phase_fusion_64_token_4_thread_us": [
+        2994.59,
+        3271.09
+      ],
+      "raw_baseline_sha256": "8837e9860602e501739c15ef1e1fedce5ee1141d7b2405ae33d71130ee11925f",
+      "raw_decode_candidate_sha256": "1b4a30c87b6f36efb67af985e2c489af33a905bc9d9e2c6830b606169a021a65"
+    }
+  },
+  "rejected_npu_combination": {
+    "name": "KleidiAI + iwagumi",
+    "accepted": false,
+    "reason": "Backend and sidecar loaded but no actual NPU submits; runner aborted after first batch.",
+    "raw_report_sha256": "747d448fad7676569bdd1cfd637c36a8d32a8030596ee2c3ff522e7b9638e287",
+    "complete": false,
+    "routing": {
+      "eligible": 0,
+      "admitted": 0,
+      "offloaded": 0,
+      "submit_chunks": 0,
+      "real_submits": 0,
+      "cpu_fallback": 0
+    },
+    "official_runtime_mapped": false
+  },
+  "build_manifests": {
+    "repro-baseline": {
+      "llama_cpp_revision": "23b0202a189c44a54625aadcb37a946dd1d6278d",
+      "source_worktree_ignored": true,
+      "source_archive_sha256": "64b0342bc283646d915422c55f2516de48a40cb5c0e399f1e07bdfb06c1a27ec",
+      "compiler_target": "aarch64-linux-gnu",
+      "compiler_version": "aarch64-linux-gnu-g++ (GCC) 16.2.0",
+      "patches": [],
+      "commands": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/native-converter-research/llama-cpp-source",
+            "archive",
+            "--format=tar",
+            "--output=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/source.tar",
+            "23b0202a189c44a54625aadcb37a946dd1d6278d"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "tar",
+            "-xf",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/source.tar",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/source"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-fPIC",
+            "-c",
+            "/home/lhx/Projects/rknn-llm-gui/tools/aarch64_glibc_math_compat.c",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/math-compat.o"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "-S",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/source",
+            "-B",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/build",
+            "-DCMAKE_SYSTEM_NAME=Linux",
+            "-DCMAKE_SYSTEM_PROCESSOR=aarch64",
+            "-DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc",
+            "-DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_SHARED_LINKER_FLAGS=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/math-compat.o -Wl,--wrap=sqrtf -lm",
+            "-DCMAKE_MODULE_LINKER_FLAGS=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/math-compat.o -Wl,--wrap=sqrtf -lm",
+            "-DGGML_NATIVE=OFF",
+            "-DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16",
+            "-DGGML_BACKEND_DL=ON",
+            "-DGGML_CPU_KLEIDIAI=OFF",
+            "-DLLAMA_BUILD_COMMON=OFF",
+            "-DLLAMA_BUILD_TESTS=OFF",
+            "-DLLAMA_BUILD_TOOLS=OFF",
+            "-DLLAMA_BUILD_EXAMPLES=OFF"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "--build",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/build",
+            "--target",
+            "llama",
+            "ggml-cpu",
+            "-j",
+            "6"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O3",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/tools/benchmark_llama.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/source/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/source/ggml/include",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lllama",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/benchmark_llama"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O3",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/tools/benchmark_concat.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/source/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/source/ggml/include",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lggml-cpu",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-baseline/benchmark_concat"
+          ],
+          "cwd": null
+        }
+      ],
+      "cpu_module_sha256": "225a1b5c36a13b73772e668ef15820f9135c178e0d351870376445734a787e3f",
+      "binary_sha256": {
+        "benchmark_llama": "9127eeff241c450b4ab992af2dfcc8a663fe5d6c58cd3212044a4ab04e8ffd4a",
+        "benchmark_concat": "2848247c55d6dbe2942d2ac824c0bc0e00c3702392f3258266b13263cb20ff2e"
+      }
+    },
+    "repro-candidate-v2": {
+      "llama_cpp_revision": "23b0202a189c44a54625aadcb37a946dd1d6278d",
+      "source_worktree_ignored": true,
+      "source_archive_sha256": "64b0342bc283646d915422c55f2516de48a40cb5c0e399f1e07bdfb06c1a27ec",
+      "compiler_target": "aarch64-linux-gnu",
+      "compiler_version": "aarch64-linux-gnu-g++ (GCC) 16.2.0",
+      "patches": [
+        {
+          "name": "ggml-rk3588-concat.patch",
+          "sha256": "a15aeaf0087d2e74b87a0161746258ed0ea38c0a5d370bfc092ebcf7a78c7ae7"
+        }
+      ],
+      "kernel_source_sha256": "a09ccf0adf7ec63c268a657fd45072e86ad1eff6605fa4494470181a13dcbda0",
+      "tool_source_sha256": {
+        "build_rk3588_backend.py": "d7b9bc6178fffc925824c9b07c479a7caeec8429869717cee2af704789638372",
+        "benchmark_llama.cpp": "c5f049add285be5dac8618b91e0094c26dde63785ad2c913371430835244e9fe",
+        "benchmark_concat.cpp": "ca379281d9ead19e34868f5eee5b60b8519f80b55bc2e0f2562e6566d53f0e24",
+        "ggml_node_profile.h": "c95a6f61cc81c814d05cfa376a194e98e48883b332e160f7d03e711334d87e27",
+        "aarch64_glibc_math_compat.c": "c035c5962c08d9f188815b179a18d8b6471a287e5000aee39f5a53e9c97e3cc1"
+      },
+      "commands": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/native-converter-research/llama-cpp-source",
+            "archive",
+            "--format=tar",
+            "--output=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/source.tar",
+            "23b0202a189c44a54625aadcb37a946dd1d6278d"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "tar",
+            "-xf",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/source.tar",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/source"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2",
+            "git",
+            "apply",
+            "--check",
+            "/home/lhx/Projects/rknn-llm-gui/tools/ggml-rk3588-concat.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2",
+            "git",
+            "apply",
+            "--verbose",
+            "/home/lhx/Projects/rknn-llm-gui/tools/ggml-rk3588-concat.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/source"
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-fPIC",
+            "-c",
+            "/home/lhx/Projects/rknn-llm-gui/tools/aarch64_glibc_math_compat.c",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/math-compat.o"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "-S",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/source",
+            "-B",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/build",
+            "-DCMAKE_SYSTEM_NAME=Linux",
+            "-DCMAKE_SYSTEM_PROCESSOR=aarch64",
+            "-DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc",
+            "-DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_SHARED_LINKER_FLAGS=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/math-compat.o -Wl,--wrap=sqrtf -lm",
+            "-DCMAKE_MODULE_LINKER_FLAGS=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/math-compat.o -Wl,--wrap=sqrtf -lm",
+            "-DGGML_NATIVE=OFF",
+            "-DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16",
+            "-DGGML_BACKEND_DL=ON",
+            "-DGGML_CPU_KLEIDIAI=OFF",
+            "-DLLAMA_BUILD_COMMON=OFF",
+            "-DLLAMA_BUILD_TESTS=OFF",
+            "-DLLAMA_BUILD_TOOLS=OFF",
+            "-DLLAMA_BUILD_EXAMPLES=OFF"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "--build",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/build",
+            "--target",
+            "llama",
+            "ggml-cpu",
+            "-j",
+            "6"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O3",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/tools/benchmark_llama.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/source/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/source/ggml/include",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lllama",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/benchmark_llama"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O3",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/tools/benchmark_concat.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/source/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/source/ggml/include",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lggml-cpu",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-candidate-v2/benchmark_concat"
+          ],
+          "cwd": null
+        }
+      ],
+      "cpu_module_sha256": "531e98ef2d637bee8f96e15572a826b6bffd49c8159be59c979e1e47c16fc04a",
+      "binary_sha256": {
+        "benchmark_llama": "9127eeff241c450b4ab992af2dfcc8a663fe5d6c58cd3212044a4ab04e8ffd4a",
+        "benchmark_concat": "d45ab3b5422ebba6895914c471416ea02d6d94b243de95fd2ca83126f9027af0"
+      }
+    },
+    "repro-kai-baseline-v2": {
+      "llama_cpp_revision": "23b0202a189c44a54625aadcb37a946dd1d6278d",
+      "source_worktree_ignored": true,
+      "source_archive_sha256": "64b0342bc283646d915422c55f2516de48a40cb5c0e399f1e07bdfb06c1a27ec",
+      "compiler_target": "aarch64-linux-gnu",
+      "kleidiai_archive_sha256": "9348b969e042d8890a54b01a463dbe71f5a4c074b5329e9c26a85ef3b68aa19b",
+      "compiler_version": "aarch64-linux-gnu-g++ (GCC) 16.2.0",
+      "patches": [],
+      "kernel_source_sha256": "4316ecebab08340c55a98944a30cb12241f572a507ddf9b7ee7ba24c1350cf51",
+      "tool_source_sha256": {
+        "build_rk3588_backend.py": "4387ae9f674ca870b486d5ae852707171b5fc65c94349b71f210a5a6963ef5a2",
+        "benchmark_llama.cpp": "c5f049add285be5dac8618b91e0094c26dde63785ad2c913371430835244e9fe",
+        "benchmark_concat.cpp": "ca379281d9ead19e34868f5eee5b60b8519f80b55bc2e0f2562e6566d53f0e24",
+        "benchmark_gdn.cpp": "e6bd224d065d5845d0f21834fe883e299cb0504457835a4549051b1960fac2ee",
+        "ggml_node_profile.h": "c95a6f61cc81c814d05cfa376a194e98e48883b332e160f7d03e711334d87e27",
+        "aarch64_glibc_math_compat.c": "c035c5962c08d9f188815b179a18d8b6471a287e5000aee39f5a53e9c97e3cc1"
+      },
+      "commands": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/native-converter-research/llama-cpp-source",
+            "archive",
+            "--format=tar",
+            "--output=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/source.tar",
+            "23b0202a189c44a54625aadcb37a946dd1d6278d"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "tar",
+            "-xf",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/source.tar",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/source"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-fPIC",
+            "-c",
+            "/home/lhx/Projects/rknn-llm-gui/tools/aarch64_glibc_math_compat.c",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/math-compat.o"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "tar",
+            "-xf",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/native-converter-research/optimization-20261011/llama-kai-build/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-v1.24.0-src.tar.gz",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "-S",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/source",
+            "-B",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/build",
+            "-DCMAKE_SYSTEM_NAME=Linux",
+            "-DCMAKE_SYSTEM_PROCESSOR=aarch64",
+            "-DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc",
+            "-DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_SHARED_LINKER_FLAGS=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/math-compat.o -Wl,--wrap=sqrtf -lm",
+            "-DCMAKE_MODULE_LINKER_FLAGS=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/math-compat.o -Wl,--wrap=sqrtf -lm",
+            "-DGGML_NATIVE=OFF",
+            "-DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16",
+            "-DGGML_BACKEND_DL=ON",
+            "-DGGML_CPU_KLEIDIAI=ON",
+            "-DFETCHCONTENT_SOURCE_DIR_KLEIDIAI=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/kleidiai-v1.24.0",
+            "-DLLAMA_BUILD_COMMON=OFF",
+            "-DLLAMA_BUILD_TESTS=OFF",
+            "-DLLAMA_BUILD_TOOLS=OFF",
+            "-DLLAMA_BUILD_EXAMPLES=OFF"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "--build",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/build",
+            "--target",
+            "llama",
+            "ggml-cpu",
+            "-j",
+            "6"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O3",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/tools/benchmark_llama.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/source/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/source/ggml/include",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lllama",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/benchmark_llama"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O3",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/tools/benchmark_concat.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/source/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/source/ggml/include",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lggml-cpu",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/benchmark_concat"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O3",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/tools/benchmark_gdn.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/source/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/source/ggml/include",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lggml-cpu",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/benchmark_gdn"
+          ],
+          "cwd": null
+        }
+      ],
+      "cpu_module_sha256": "1958178555aab5044663e8b5fad1c25f7829ecebef489f59c996739e183c0708",
+      "binary_sha256": {
+        "benchmark_llama": "9127eeff241c450b4ab992af2dfcc8a663fe5d6c58cd3212044a4ab04e8ffd4a",
+        "benchmark_concat": "d45ab3b5422ebba6895914c471416ea02d6d94b243de95fd2ca83126f9027af0",
+        "benchmark_gdn": "936b134b8b76031f085be551e9af4ac0b795a65daf7644cc55477e2752081498"
+      }
+    },
+    "repro-kai-candidate-v3": {
+      "llama_cpp_revision": "23b0202a189c44a54625aadcb37a946dd1d6278d",
+      "source_worktree_ignored": true,
+      "source_archive_sha256": "64b0342bc283646d915422c55f2516de48a40cb5c0e399f1e07bdfb06c1a27ec",
+      "compiler_target": "aarch64-linux-gnu",
+      "kleidiai_archive_sha256": "9348b969e042d8890a54b01a463dbe71f5a4c074b5329e9c26a85ef3b68aa19b",
+      "compiler_version": "aarch64-linux-gnu-g++ (GCC) 16.2.0",
+      "patches": [
+        {
+          "name": "ggml-rk3588-concat.patch",
+          "sha256": "a15aeaf0087d2e74b87a0161746258ed0ea38c0a5d370bfc092ebcf7a78c7ae7"
+        },
+        {
+          "name": "ggml-rk3588-gdn.patch",
+          "sha256": "c2900ddd61448b07c3224ddc6f162b178eac6b772487ba622038ee2264118f00"
+        }
+      ],
+      "kernel_source_sha256": "9488b0ce880c827349a8cf48f875f42e3a0bace78efda66fcc0300c4585847fd",
+      "tool_source_sha256": {
+        "build_rk3588_backend.py": "f2b03ce62eed68b5be71f345a9626f2186acd5e9ad9d850a2613940ad4eac422",
+        "benchmark_llama.cpp": "c5f049add285be5dac8618b91e0094c26dde63785ad2c913371430835244e9fe",
+        "benchmark_concat.cpp": "ca379281d9ead19e34868f5eee5b60b8519f80b55bc2e0f2562e6566d53f0e24",
+        "benchmark_gdn.cpp": "e6bd224d065d5845d0f21834fe883e299cb0504457835a4549051b1960fac2ee",
+        "ggml_node_profile.h": "c95a6f61cc81c814d05cfa376a194e98e48883b332e160f7d03e711334d87e27",
+        "aarch64_glibc_math_compat.c": "c035c5962c08d9f188815b179a18d8b6471a287e5000aee39f5a53e9c97e3cc1"
+      },
+      "commands": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/native-converter-research/llama-cpp-source",
+            "archive",
+            "--format=tar",
+            "--output=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source.tar",
+            "23b0202a189c44a54625aadcb37a946dd1d6278d"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "tar",
+            "-xf",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source.tar",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3",
+            "git",
+            "apply",
+            "--check",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/patches/00-ggml-rk3588-concat.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3",
+            "git",
+            "apply",
+            "--verbose",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/patches/00-ggml-rk3588-concat.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3",
+            "git",
+            "apply",
+            "--check",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/patches/01-ggml-rk3588-gdn.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3",
+            "git",
+            "apply",
+            "--verbose",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/patches/01-ggml-rk3588-gdn.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source"
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-fPIC",
+            "-c",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/tools/aarch64_glibc_math_compat.c",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/math-compat.o"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "tar",
+            "-xf",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/native-converter-research/optimization-20261011/llama-kai-build/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-v1.24.0-src.tar.gz",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "-S",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source",
+            "-B",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/build",
+            "-DCMAKE_SYSTEM_NAME=Linux",
+            "-DCMAKE_SYSTEM_PROCESSOR=aarch64",
+            "-DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc",
+            "-DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_SHARED_LINKER_FLAGS=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/math-compat.o -Wl,--wrap=sqrtf -lm",
+            "-DCMAKE_MODULE_LINKER_FLAGS=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/math-compat.o -Wl,--wrap=sqrtf -lm",
+            "-DGGML_NATIVE=OFF",
+            "-DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16",
+            "-DGGML_BACKEND_DL=ON",
+            "-DGGML_CPU_KLEIDIAI=ON",
+            "-DFETCHCONTENT_SOURCE_DIR_KLEIDIAI=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/kleidiai-v1.24.0",
+            "-DLLAMA_BUILD_COMMON=OFF",
+            "-DLLAMA_BUILD_TESTS=OFF",
+            "-DLLAMA_BUILD_TOOLS=OFF",
+            "-DLLAMA_BUILD_EXAMPLES=OFF"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "--build",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/build",
+            "--target",
+            "llama",
+            "ggml-cpu",
+            "-j",
+            "6"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O3",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/tools/benchmark_llama.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source/ggml/include",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lllama",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/benchmark_llama"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O3",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/tools/benchmark_concat.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source/ggml/include",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lggml-cpu",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/benchmark_concat"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O3",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/tools/benchmark_gdn.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/source/ggml/include",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lggml-cpu",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-candidate-v3/benchmark_gdn"
+          ],
+          "cwd": null
+        }
+      ],
+      "cpu_module_sha256": "604b7a8d286f8cf6eda21728a02daf68527cfc90297903b02c4a92225473cf07",
+      "binary_sha256": {
+        "benchmark_llama": "9127eeff241c450b4ab992af2dfcc8a663fe5d6c58cd3212044a4ab04e8ffd4a",
+        "benchmark_concat": "d45ab3b5422ebba6895914c471416ea02d6d94b243de95fd2ca83126f9027af0",
+        "benchmark_gdn": "936b134b8b76031f085be551e9af4ac0b795a65daf7644cc55477e2752081498"
+      }
+    }
+  },
+  "local_unittest": {
+    "total": 38,
+    "passed": 35,
+    "skipped": 3
+  }
+}

@@ -1,0 +1,74 @@
+--- a/ggml/src/ggml-cpu/ops.cpp
++++ b/ggml/src/ggml-cpu/ops.cpp
+@@ -11302,36 +11302,43 @@
+             // state is stored transposed: s_out[j*S_v + i] = S[i][j]
+             // so row j of s_out = column j of S (contiguous access)
+ 
+-            if (kda) {
+-                // precompute exp(g) into delta scratch (reused below)
+-                for (int64_t i = 0; i < S_v; ++i) {
+-                    delta[i] = expf(g_d[i]);
+-                }
+-                // S[i][:] *= exp(g[i]) => for each row j of M: M[j][i] *= exp(g[i])
+-                for (int64_t j = 0; j < S_v; ++j) {
+-                    ggml_vec_mul_f32(S_v, &s_out[j * S_v], &s_out[j * S_v], delta);
++            if (n_tokens == 1 && !kda) {
++                const float decay = expf(g_d[0]);
++                for (int64_t row = 0; row < S_v; ++row) {
++                    float * state_row = &s_out[row * S_v];
++                    ggml_vec_scale_f32(S_v, state_row, decay);
++                    float projection = 0.0f;
++                    ggml_vec_dot_f32(S_v, &projection, 0, state_row, 0, k_d, 0, 1);
++                    const float update = (v_d[row] - projection) * beta_val;
++                    ggml_vec_mad_f32(S_v, state_row, k_d, update);
++                    float score = 0.0f;
++                    ggml_vec_dot_f32(S_v, &score, 0, state_row, 0, q_d, 0, 1);
++                    attn_data[row] = score * scale;
+                 }
+             } else {
+-                ggml_vec_scale_f32(S_v * S_v, s_out, expf(g_d[0]));
+-            }
+-
+-            // delta[j] = sum_i S[i][j] * k[i] = dot(row j of M, k)
+-            for (int64_t j = 0; j < S_v; ++j) {
+-                float sum = 0.0f;
+-                ggml_vec_dot_f32(S_v, &sum, 0, &s_out[j * S_v], 0, k_d, 0, 1);
+-                delta[j] = (v_d[j] - sum) * beta_val;
+-            }
+-
+-            // outer product: S[i][j] += k[i] * delta[j] => M[j][i] += delta[j] * k[i]
+-            for (int64_t j = 0; j < S_v; ++j) {
+-                ggml_vec_mad_f32(S_v, &s_out[j * S_v], k_d, delta[j]);
+-            }
+-
+-            // attn_out[j] = sum_i S[i][j] * q[i] = dot(row j of M, q)
+-            for (int64_t j = 0; j < S_v; ++j) {
+-                float sum = 0.0f;
+-                ggml_vec_dot_f32(S_v, &sum, 0, &s_out[j * S_v], 0, q_d, 0, 1);
+-                attn_data[j] = sum * scale;
++                if (kda) {
++                    for (int64_t element = 0; element < S_v; ++element) {
++                        delta[element] = expf(g_d[element]);
++                    }
++                    for (int64_t row = 0; row < S_v; ++row) {
++                        ggml_vec_mul_f32(S_v, &s_out[row * S_v], &s_out[row * S_v], delta);
++                    }
++                } else {
++                    ggml_vec_scale_f32(S_v * S_v, s_out, expf(g_d[0]));
++                }
++                for (int64_t row = 0; row < S_v; ++row) {
++                    float projection = 0.0f;
++                    ggml_vec_dot_f32(S_v, &projection, 0, &s_out[row * S_v], 0, k_d, 0, 1);
++                    delta[row] = (v_d[row] - projection) * beta_val;
++                }
++                for (int64_t row = 0; row < S_v; ++row) {
++                    ggml_vec_mad_f32(S_v, &s_out[row * S_v], k_d, delta[row]);
++                }
++                for (int64_t row = 0; row < S_v; ++row) {
++                    float score = 0.0f;
++                    ggml_vec_dot_f32(S_v, &score, 0, &s_out[row * S_v], 0, q_d, 0, 1);
++                    attn_data[row] = score * scale;
++                }
+             }
+ 
+             attn_data += S_v * H; // advance to next token

@@ -1,0 +1,181 @@
+diff --git a/ggml/src/ggml-cpu/ops.cpp b/ggml/src/ggml-cpu/ops.cpp
+index c7e7c47..8829836 100644
+--- a/ggml/src/ggml-cpu/ops.cpp
++++ b/ggml/src/ggml-cpu/ops.cpp
+@@ -2034,6 +2034,75 @@ static void ggml_compute_forward_concat_f16(
+     }
+ }
+ 
++#if defined(__ARM_NEON) && defined(__aarch64__)
++static bool ggml_compute_forward_concat_transposed_f32(
++    const ggml_compute_params * params,
++    ggml_tensor * dst) {
++
++    const ggml_tensor * prefix = dst->src[0];
++    const ggml_tensor * source = dst->src[1];
++    if (ggml_get_op_params_i32(dst, 0) != 0 || dst->ne[2] != 1 || dst->ne[3] != 1 ||
++        prefix->nb[0] != sizeof(float) || source->nb[1] != sizeof(float)) {
++        return false;
++    }
++    const int64_t rows = source->ne[1];
++    const int64_t columns = source->ne[0];
++    const int64_t tiles = (rows + 15) / 16;
++    const int64_t tiles_per_thread = (tiles + params->nth - 1) / params->nth;
++    const int64_t tile_begin = tiles_per_thread * params->ith;
++    const int64_t tile_end = std::min(tile_begin + tiles_per_thread, tiles);
++
++    for (int64_t tile = tile_begin; tile < tile_end; ++tile) {
++        const int64_t row_begin = tile * 16;
++        const int64_t row_end = std::min(row_begin + 16, rows);
++        for (int64_t row = row_begin; row < row_end; ++row) {
++            const char * input = (const char *) prefix->data + row * prefix->nb[1];
++            char * output = (char *) dst->data + row * dst->nb[1];
++            if (prefix->ne[0] <= 8) {
++                for (int64_t element = 0; element < prefix->ne[0]; ++element) {
++                    memcpy(output + element * sizeof(float), input + element * sizeof(float), sizeof(float));
++                }
++            } else {
++                memcpy(output, input, prefix->ne[0] * sizeof(float));
++            }
++        }
++        int64_t column = 0;
++        for (; column + 3 < columns; column += 4) {
++            int64_t row = row_begin;
++            for (; row + 3 < row_end; row += 4) {
++                const char * input = (const char *) source->data + column * source->nb[0] + row * sizeof(float);
++                const uint32x4_t first = vld1q_u32((const uint32_t *) input);
++                const uint32x4_t second = vld1q_u32((const uint32_t *) (input + source->nb[0]));
++                const uint32x4_t third = vld1q_u32((const uint32_t *) (input + 2 * source->nb[0]));
++                const uint32x4_t fourth = vld1q_u32((const uint32_t *) (input + 3 * source->nb[0]));
++                const uint32x4x2_t first_pair = vtrnq_u32(first, second);
++                const uint32x4x2_t second_pair = vtrnq_u32(third, fourth);
++                char * output = (char *) dst->data + row * dst->nb[1] + (prefix->ne[0] + column) * sizeof(float);
++                vst1q_u32((uint32_t *) output, vcombine_u32(vget_low_u32(first_pair.val[0]), vget_low_u32(second_pair.val[0])));
++                vst1q_u32((uint32_t *) (output + dst->nb[1]), vcombine_u32(vget_low_u32(first_pair.val[1]), vget_low_u32(second_pair.val[1])));
++                vst1q_u32((uint32_t *) (output + 2 * dst->nb[1]), vcombine_u32(vget_high_u32(first_pair.val[0]), vget_high_u32(second_pair.val[0])));
++                vst1q_u32((uint32_t *) (output + 3 * dst->nb[1]), vcombine_u32(vget_high_u32(first_pair.val[1]), vget_high_u32(second_pair.val[1])));
++            }
++            for (; row < row_end; ++row) {
++                for (int64_t lane = 0; lane < 4; ++lane) {
++                    const char * input = (const char *) source->data + (column + lane) * source->nb[0] + row * sizeof(float);
++                    char * output = (char *) dst->data + row * dst->nb[1] + (prefix->ne[0] + column + lane) * sizeof(float);
++                    memcpy(output, input, sizeof(float));
++                }
++            }
++        }
++        for (; column < columns; ++column) {
++            for (int64_t row = row_begin; row < row_end; ++row) {
++                const char * input = (const char *) source->data + column * source->nb[0] + row * sizeof(float);
++                char * output = (char *) dst->data + row * dst->nb[1] + (prefix->ne[0] + column) * sizeof(float);
++                memcpy(output, input, sizeof(float));
++            }
++        }
++    }
++    return true;
++}
++#endif
++
+ static void ggml_compute_forward_concat_f32(
+     const ggml_compute_params * params,
+     ggml_tensor * dst) {
+@@ -2046,31 +2115,37 @@ static void ggml_compute_forward_concat_f32(
+     const int ith = params->ith;
+     const int nth = params->nth;
+ 
+-    GGML_TENSOR_BINARY_OP_LOCALS
+-
+     const int32_t dim = ggml_get_op_params_i32(dst, 0);
+ 
+     GGML_ASSERT(dim >= 0 && dim < 4);
++    GGML_ASSERT(dst->nb[0] == sizeof(float));
+ 
+-    int64_t o[4] = {0, 0, 0, 0};
+-    o[dim] = src0->ne[dim];
+-
+-    const float * x;
+-
+-    // TODO: smarter multi-theading
+-    for (int i3 = 0; i3 < ne3; i3++) {
+-        for (int i2 = ith; i2 < ne2; i2 += nth) {
+-            for (int i1 = 0; i1 < ne1; i1++) {
+-                for (int i0 = 0; i0 < ne0; i0++) {
+-                    if (i0 < ne00 && i1 < ne01 && i2 < ne02 && i3 < ne03) {
+-                        x = (const float *) ((const char *)src0->data + (i0       )*nb00 + (i1       )*nb01 + (i2       )*nb02 + (i3       )*nb03);
+-                    } else {
+-                        x = (const float *) ((const char *)src1->data + (i0 - o[0])*nb10 + (i1 - o[1])*nb11 + (i2 - o[2])*nb12 + (i3 - o[3])*nb13);
+-                    }
+-
+-                    float * y = (float *)((char *)dst->data + i0*nb0 + i1*nb1 + i2*nb2 + i3*nb3);
++#if defined(__ARM_NEON) && defined(__aarch64__)
++    if (ggml_compute_forward_concat_transposed_f32(params, dst)) {
++        return;
++    }
++#endif
+ 
+-                    *y = *x;
++    for (int source_index = 0; source_index < 2; ++source_index) {
++        const ggml_tensor * source = source_index == 0 ? src0 : src1;
++        int64_t offset[4] = { 0, 0, 0, 0 };
++        offset[dim] = source_index == 0 ? 0 : src0->ne[dim];
++        const int64_t rows = source->ne[1] * source->ne[2] * source->ne[3];
++        const int64_t rows_per_thread = (rows + nth - 1) / nth;
++        const int64_t row_begin = rows_per_thread * ith;
++        const int64_t row_end = std::min(row_begin + rows_per_thread, rows);
++
++        for (int64_t row = row_begin; row < row_end; ++row) {
++            const int64_t index1 = row % source->ne[1];
++            const int64_t index2 = (row / source->ne[1]) % source->ne[2];
++            const int64_t index3 = row / (source->ne[1] * source->ne[2]);
++            const char * input = (const char *) source->data + index1 * source->nb[1] + index2 * source->nb[2] + index3 * source->nb[3];
++            char * output = (char *) dst->data + offset[0] * dst->nb[0] + (index1 + offset[1]) * dst->nb[1] + (index2 + offset[2]) * dst->nb[2] + (index3 + offset[3]) * dst->nb[3];
++            if (source->nb[0] == sizeof(float) && source->ne[0] > 8) {
++                memcpy(output, input, source->ne[0] * sizeof(float));
++            } else {
++                for (int64_t element = 0; element < source->ne[0]; ++element) {
++                    memcpy(output + element * sizeof(float), input + element * source->nb[0], sizeof(float));
+                 }
+             }
+         }
+diff --git a/tests/test-backend-ops.cpp b/tests/test-backend-ops.cpp
+index 4e3c694..c2275d5 100644
+--- a/tests/test-backend-ops.cpp
++++ b/tests/test-backend-ops.cpp
+@@ -6920,7 +6920,10 @@ struct test_concat : public test_case {
+         auto ne_b = ne_a;
+         ne_b[dim] = ne_b_d;
+         ggml_tensor * a;
+-        if (v & 1) {
++        if (v & 16) {
++            auto ne = ne_a; std::swap(ne[0], ne[1]);
++            a = ggml_permute(ctx, ggml_new_tensor(ctx, type, 4, ne.data()), 1, 0, 2, 3);
++        } else if (v & 1) {
+             auto ne = ne_a; ne[0] *= 2; ne[1] *= 4; ne[2] *= 3;
+             a = ggml_new_tensor(ctx, type, 4, ne.data());
+             ggml_set_name(a, "a");
+@@ -6939,7 +6942,10 @@ struct test_concat : public test_case {
+             ggml_set_name(a, "a");
+         }
+         ggml_tensor * b;
+-        if (v & 2) {
++        if (v & 32) {
++            auto ne = ne_b; std::swap(ne[0], ne[1]);
++            b = ggml_permute(ctx, ggml_new_tensor(ctx, type, 4, ne.data()), 1, 0, 2, 3);
++        } else if (v & 2) {
+             auto ne = ne_b; ne[0] *= 3; ne[1] *= 2; ne[2] *= 4;
+             b = ggml_new_tensor(ctx, type, 4, ne.data());
+             ggml_set_name(b, "b");
+@@ -11305,6 +11311,14 @@ static std::vector<std::unique_ptr<test_case>> make_test_cases_eval() {
+         }
+     }
+ 
++    for (ggml_type type : { GGML_TYPE_F32, GGML_TYPE_I32 }) {
++        test_cases.emplace_back(new test_concat(type, {3, 6144, 1, 1}, 64, 0));
++        test_cases.emplace_back(new test_concat(type, {3, 129, 1, 1}, 17, 0, 3));
++        test_cases.emplace_back(new test_concat(type, {3, 129, 1, 1}, 17, 0, 32));
++        test_cases.emplace_back(new test_concat(type, {11, 17, 3, 2}, 7, 0, 16));
++        test_cases.emplace_back(new test_concat(type, {7, 31, 1, 1}, 19, 1));
++    }
++
+     // few long rows, which backends may split across workgroups
+     for (int dim : { 0, 1 }) {
+         test_cases.emplace_back(new test_concat(GGML_TYPE_F32, {98304, 8, 1, 1}, dim == 0 ? 288 : 2, dim, 0));

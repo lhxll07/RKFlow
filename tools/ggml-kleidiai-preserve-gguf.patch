@@ -1,0 +1,12 @@
+--- a/ggml/src/ggml-cpu/kleidiai/kleidiai.cpp
++++ b/ggml/src/ggml-cpu/kleidiai/kleidiai.cpp
+@@ -1818,6 +1818,9 @@
+ namespace ggml::cpu::kleidiai {
+ class extra_buffer_type : ggml::cpu::extra_buffer_type {
+     bool supports_op(ggml_backend_dev_t, const struct ggml_tensor * op) override {
++        if (op->src[0]->type == GGML_TYPE_Q8_0) {
++            return false;
++        }
+         std::array<ggml_kleidiai_kernels *, GGML_KLEIDIAI_MAX_KERNEL_SLOTS> kernel_chain;
+         const int slot_total = kleidiai_collect_kernel_chain(op, kernel_chain);
+         const bool src0_is_kleidiai =

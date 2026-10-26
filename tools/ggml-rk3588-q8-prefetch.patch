@@ -1,0 +1,14 @@
+diff --git a/ggml/src/ggml-cpu/arch/arm/repack.cpp b/ggml/src/ggml-cpu/arch/arm/repack.cpp
+--- a/ggml/src/ggml-cpu/arch/arm/repack.cpp
++++ b/ggml/src/ggml-cpu/arch/arm/repack.cpp
+@@ -1742,6 +1742,10 @@ void ggml_gemv_q8_0_4x4_q8_0(int                        n,
+         const block_q8_0 * a_ptr = (const block_q8_0 *) vy;
+         float32x4_t        acc   = vdupq_n_f32(0);
+         for (int b = 0; b < nb; b++) {
++            if (b + 8 < nb) {
++                __builtin_prefetch(b_ptr + 8, 0, 3);
++                __builtin_prefetch((const char *) (b_ptr + 8) + 64, 0, 3);
++            }
+             int8x16x4_t b_low  = vld1q_s8_x4((const int8_t *) b_ptr->qs);
+             int8x16x4_t b_high = vld1q_s8_x4((const int8_t *) b_ptr->qs + 64);
+             float16x4_t bd     = vld1_f16((const __fp16 *) b_ptr->d);

@@ -1,0 +1,25 @@
+diff --git a/ggml/src/ggml-cpu/arch/arm/repack.cpp b/ggml/src/ggml-cpu/arch/arm/repack.cpp
+--- a/ggml/src/ggml-cpu/arch/arm/repack.cpp
++++ b/ggml/src/ggml-cpu/arch/arm/repack.cpp
+@@ -5131,10 +5131,17 @@ void ggml_gemm_q8_0_4x4_q8_0(int                        n,
+                     }
+                 }
+ 
+-                sumf[0] = vmlaq_f32(sumf[0], vmulq_laneq_f32(b_d, a_d, 0), vcvtq_f32_s32(sumi_0));
+-                sumf[1] = vmlaq_f32(sumf[1], vmulq_laneq_f32(b_d, a_d, 1), vcvtq_f32_s32(sumi_1));
+-                sumf[2] = vmlaq_f32(sumf[2], vmulq_laneq_f32(b_d, a_d, 2), vcvtq_f32_s32(sumi_2));
+-                sumf[3] = vmlaq_f32(sumf[3], vmulq_laneq_f32(b_d, a_d, 3), vcvtq_f32_s32(sumi_3));
++                if (nr <= 8) {
++                    sumf[0] = vfmaq_f32(sumf[0], vcvtq_f32_s32(sumi_0), vmulq_laneq_f32(b_d, a_d, 0));
++                    sumf[1] = vfmaq_f32(sumf[1], vcvtq_f32_s32(sumi_1), vmulq_laneq_f32(b_d, a_d, 1));
++                    sumf[2] = vfmaq_f32(sumf[2], vcvtq_f32_s32(sumi_2), vmulq_laneq_f32(b_d, a_d, 2));
++                    sumf[3] = vfmaq_f32(sumf[3], vcvtq_f32_s32(sumi_3), vmulq_laneq_f32(b_d, a_d, 3));
++                } else {
++                    sumf[0] = vmlaq_f32(sumf[0], vmulq_laneq_f32(b_d, a_d, 0), vcvtq_f32_s32(sumi_0));
++                    sumf[1] = vmlaq_f32(sumf[1], vmulq_laneq_f32(b_d, a_d, 1), vcvtq_f32_s32(sumi_1));
++                    sumf[2] = vmlaq_f32(sumf[2], vmulq_laneq_f32(b_d, a_d, 2), vcvtq_f32_s32(sumi_2));
++                    sumf[3] = vmlaq_f32(sumf[3], vmulq_laneq_f32(b_d, a_d, 3), vcvtq_f32_s32(sumi_3));
++                }
+             }
+ 
+             for (int m = 0; m < 4; m++) {

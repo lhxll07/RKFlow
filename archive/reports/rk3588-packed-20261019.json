@@ -1,0 +1,1618 @@
+{
+  "date_local": "2026-10-19",
+  "timezone": "Asia/Shanghai",
+  "purpose": "RK3588 packed CPU weight ownership, safe NPU scheduling/fallback, preserve GGUF blockwise Q8_0",
+  "status": {
+    "backend_safety_implemented": true,
+    "hidden_q8_requantization_blocked_in_default_kleidiai_candidate": true,
+    "new_performance_gain_claimed": false,
+    "original_deployment_overwritten": false,
+    "gui_integration": false
+  },
+  "board": {
+    "model": "ROCK 5T / RK3588",
+    "kernel": "6.1.115-vendor-rk35xx",
+    "rknpu_driver": "0.9.8",
+    "governors_restored_at": "2026-10-19T02:38:21+08:00",
+    "cpu_governor": "ondemand",
+    "npu_governor": "rknpu_ondemand",
+    "thermal_protection_disabled": false,
+    "overclocked": false
+  },
+  "scope": {
+    "full_model": "Qwen3.5-0.8B language-only Q8_0",
+    "npu_policy": "unchanged W8A8 sidecar",
+    "inherited_gguf_support_not_universal_npu_acceleration": true,
+    "quality_boundary": "Preserves the existing hybrid reference, not numerical equivalence to FP16 or CPU-only GGUF",
+    "other_model_architectures_board_validated": false,
+    "energy_measured": false
+  },
+  "pinned_builds": {
+    "cpu_kleidiai_preserve": {
+      "llama_cpp_revision": "23b0202a189c44a54625aadcb37a946dd1d6278d",
+      "source_worktree_ignored": true,
+      "source_archive_sha256": "64b0342bc283646d915422c55f2516de48a40cb5c0e399f1e07bdfb06c1a27ec",
+      "compiler_target": "aarch64-linux-gnu",
+      "kleidiai_archive_sha256": "9348b969e042d8890a54b01a463dbe71f5a4c074b5329e9c26a85ef3b68aa19b",
+      "compiler_version": "aarch64-linux-gnu-g++ (GCC) 16.2.0",
+      "patches": [
+        {
+          "name": "ggml-rk3588-concat.patch",
+          "sha256": "a15aeaf0087d2e74b87a0161746258ed0ea38c0a5d370bfc092ebcf7a78c7ae7"
+        },
+        {
+          "name": "ggml-kleidiai-preserve-gguf.patch",
+          "sha256": "3f51b7c3fb2ce22eb9f6192623d906451413103830f5bffe6896dbacc87440c4"
+        }
+      ],
+      "kernel_source_sha256": "a09ccf0adf7ec63c268a657fd45072e86ad1eff6605fa4494470181a13dcbda0",
+      "tool_source_sha256": {
+        "build_rk3588_backend.py": "366b25bceb3044bed9daeb5c1fb22003eaecf2b3da1a00cbc9d6ccce2ca94fb7",
+        "benchmark_llama.cpp": "c5f049add285be5dac8618b91e0094c26dde63785ad2c913371430835244e9fe",
+        "benchmark_concat.cpp": "ca379281d9ead19e34868f5eee5b60b8519f80b55bc2e0f2562e6566d53f0e24",
+        "benchmark_gdn.cpp": "e6bd224d065d5845d0f21834fe883e299cb0504457835a4549051b1960fac2ee",
+        "ggml_node_profile.h": "c95a6f61cc81c814d05cfa376a194e98e48883b332e160f7d03e711334d87e27",
+        "aarch64_glibc_math_compat.c": "c035c5962c08d9f188815b179a18d8b6471a287e5000aee39f5a53e9c97e3cc1"
+      },
+      "commands": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/native-converter-research/llama-cpp-source",
+            "archive",
+            "--format=tar",
+            "--output=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source.tar",
+            "23b0202a189c44a54625aadcb37a946dd1d6278d"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "tar",
+            "-xf",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source.tar",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve",
+            "git",
+            "apply",
+            "--check",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/patches/00-ggml-rk3588-concat.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve",
+            "git",
+            "apply",
+            "--verbose",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/patches/00-ggml-rk3588-concat.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve",
+            "git",
+            "apply",
+            "--check",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/patches/01-ggml-kleidiai-preserve-gguf.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve",
+            "git",
+            "apply",
+            "--verbose",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/patches/01-ggml-kleidiai-preserve-gguf.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source"
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-fPIC",
+            "-c",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/tools/aarch64_glibc_math_compat.c",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/math-compat.o"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "tar",
+            "-xf",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/native-converter-research/optimization-20261011/llama-kai-build/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-v1.24.0-src.tar.gz",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "-S",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source",
+            "-B",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/build",
+            "-DCMAKE_SYSTEM_NAME=Linux",
+            "-DCMAKE_SYSTEM_PROCESSOR=aarch64",
+            "-DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc",
+            "-DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_SHARED_LINKER_FLAGS=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/math-compat.o -Wl,--wrap=sqrtf -lm",
+            "-DCMAKE_MODULE_LINKER_FLAGS=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/math-compat.o -Wl,--wrap=sqrtf -lm",
+            "-DGGML_NATIVE=OFF",
+            "-DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16",
+            "-DGGML_BACKEND_DL=ON",
+            "-DGGML_CPU_KLEIDIAI=ON",
+            "-DFETCHCONTENT_SOURCE_DIR_KLEIDIAI=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/kleidiai-v1.24.0",
+            "-DLLAMA_BUILD_COMMON=OFF",
+            "-DLLAMA_BUILD_TESTS=OFF",
+            "-DLLAMA_BUILD_TOOLS=OFF",
+            "-DLLAMA_BUILD_EXAMPLES=OFF"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "--build",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/build",
+            "--target",
+            "llama",
+            "ggml-cpu",
+            "-j",
+            "12"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O3",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/tools/benchmark_llama.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source/ggml/include",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lllama",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/benchmark_llama"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O3",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/tools/benchmark_concat.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source/ggml/include",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lggml-cpu",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/benchmark_concat"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O3",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/tools/benchmark_gdn.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/source/ggml/include",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lggml-cpu",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-preserve/benchmark_gdn"
+          ],
+          "cwd": null
+        }
+      ],
+      "cpu_module_sha256": "7339d21f604749e984fa84aea89f484b59c8ca9adc21b3290ca9a22513d56d00",
+      "binary_sha256": {
+        "benchmark_llama": "9127eeff241c450b4ab992af2dfcc8a663fe5d6c58cd3212044a4ab04e8ffd4a",
+        "benchmark_concat": "d45ab3b5422ebba6895914c471416ea02d6d94b243de95fd2ca83126f9027af0",
+        "benchmark_gdn": "936b134b8b76031f085be551e9af4ac0b795a65daf7644cc55477e2752081498"
+      }
+    },
+    "npu_baseline": {
+      "iwagumi_revision": "8fafdbd28cce6eabb0ec2072bb549beb1035a141",
+      "ggml_revision": "23b0202a189c44a54625aadcb37a946dd1d6278d",
+      "source_worktree_ignored": true,
+      "source_archive_sha256": "3cd2431361fd9fa963d023c0d73db3d36954e3aafcaad3eb07cd4a5a2f4cbc0a",
+      "diagnostic_only": false,
+      "patches": [
+        {
+          "name": "iwagumi-ggml-23b0202.patch",
+          "sha256": "c2beabb8f6e869fa015fe379de433f6992428a63e551991492c5beb147556018"
+        }
+      ],
+      "tool_source_sha256": {
+        "build_iwagumi_backend.py": "ee87160748a3384d367cab4cd231dcae20c12faabe81b85d32909728b5529802",
+        "build_rk3588_backend.py": "f2b03ce62eed68b5be71f345a9626f2186acd5e9ad9d850a2613940ad4eac422",
+        "test_iwagumi_buffers.cpp": "9935b98c90c2174c5ec18f023d7cf72fc8b117cb7f51a91f2a1ccfedac35cb4f",
+        "iwagumi_execute_failure.c": "2c77ba98223e9c5f57f04bc9f39dbc126d2aa064840315d828361310ffa737dd",
+        "aarch64_glibc_math_compat.c": "c035c5962c08d9f188815b179a18d8b6471a287e5000aee39f5a53e9c97e3cc1"
+      },
+      "adapter_source_sha256": "452b8ea74ce8a72933a499ca8fcc37c8a61b99509a2b7ea5dc36cf4f600be955",
+      "npu_module_sha256": "4b0564c80f53668d34c631bee735fbee79bb4a2ccfe4d38440e8d44bf7c6129b",
+      "test_binary_sha256": "5f0415b6dc728c91337c917f11ee0a86811a211b90abaf5e2c28dcf6ce5d4b47",
+      "compiler_version": "aarch64-linux-gnu-g++ (GCC) 16.2.0",
+      "commands": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/native-converter-research/iwagumi-source",
+            "archive",
+            "--format=tar",
+            "--output=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/source.tar",
+            "8fafdbd28cce6eabb0ec2072bb549beb1035a141"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "tar",
+            "-xf",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/source.tar",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/source"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline",
+            "git",
+            "apply",
+            "--check",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/patches/iwagumi-ggml-23b0202.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline",
+            "git",
+            "apply",
+            "--verbose",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/patches/iwagumi-ggml-23b0202.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/source"
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-fPIC",
+            "-c",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/tools/aarch64_glibc_math_compat.c",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/math-compat.o"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "-S",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/source",
+            "-B",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/build",
+            "-DCMAKE_SYSTEM_NAME=Linux",
+            "-DCMAKE_SYSTEM_PROCESSOR=aarch64",
+            "-DCMAKE_FIND_ROOT_PATH=/usr/aarch64-linux-gnu",
+            "-DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER",
+            "-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY",
+            "-DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY",
+            "-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY",
+            "-DCMAKE_DISABLE_FIND_PACKAGE_PkgConfig=ON",
+            "-DLIBDRM_INCLUDE_DIRS=/usr/aarch64-linux-gnu/include",
+            "-DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc",
+            "-DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_C_FLAGS=-march=armv8.2-a+dotprod+fp16",
+            "-DCMAKE_CXX_FLAGS=-march=armv8.2-a+dotprod+fp16",
+            "-DCMAKE_MODULE_LINKER_FLAGS=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/math-compat.o -Wl,--wrap=sqrtf -lm",
+            "-DIWAGUMI_BUILD_TESTS=OFF",
+            "-DIWAGUMI_BUILD_PACKAGE=OFF",
+            "-DIWAGUMI_WERROR=OFF",
+            "-DIWAGUMI_GGML_SOURCE_DIR=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/source"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "--build",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/build",
+            "--target",
+            "ggml-iwagumi",
+            "-j",
+            "6"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O2",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/tools/test_iwagumi_buffers.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/source/ggml/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/source/ggml/src",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-baseline-v2/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-baseline/test_iwagumi_buffers"
+          ],
+          "cwd": null
+        }
+      ]
+    },
+    "npu_final": {
+      "iwagumi_revision": "8fafdbd28cce6eabb0ec2072bb549beb1035a141",
+      "ggml_revision": "23b0202a189c44a54625aadcb37a946dd1d6278d",
+      "source_worktree_ignored": true,
+      "source_archive_sha256": "3cd2431361fd9fa963d023c0d73db3d36954e3aafcaad3eb07cd4a5a2f4cbc0a",
+      "diagnostic_only": false,
+      "patches": [
+        {
+          "name": "iwagumi-ggml-23b0202.patch",
+          "sha256": "c2beabb8f6e869fa015fe379de433f6992428a63e551991492c5beb147556018"
+        },
+        {
+          "name": "iwagumi-cpu-packed-weights.patch",
+          "sha256": "785b0a58ab669d4112842b17a3ad3831f4da7cfc73b2644d6b429d2daf35c999"
+        }
+      ],
+      "tool_source_sha256": {
+        "build_iwagumi_backend.py": "ee87160748a3384d367cab4cd231dcae20c12faabe81b85d32909728b5529802",
+        "build_rk3588_backend.py": "366b25bceb3044bed9daeb5c1fb22003eaecf2b3da1a00cbc9d6ccce2ca94fb7",
+        "test_iwagumi_buffers.cpp": "a55db2ee1f6f15c4494880281322770039b30b49330379f1d416a225f30970bc",
+        "iwagumi_execute_failure.c": "2c77ba98223e9c5f57f04bc9f39dbc126d2aa064840315d828361310ffa737dd",
+        "aarch64_glibc_math_compat.c": "c035c5962c08d9f188815b179a18d8b6471a287e5000aee39f5a53e9c97e3cc1"
+      },
+      "adapter_source_sha256": "dddeabbf0a539a7298cbde202f153f3f297d9520e9bdbc95bd3c0a0f15d2e531",
+      "npu_module_sha256": "bfba7fc966aacee32072434fd25dbb10f140640f2f4a6f843e6d9de33d432ac3",
+      "test_binary_sha256": "1465f3095777247e433385241fccfd1abf31f5e8b12e19b30858849e7c3b4fab",
+      "compiler_version": "aarch64-linux-gnu-g++ (GCC) 16.2.0",
+      "commands": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/native-converter-research/iwagumi-source",
+            "archive",
+            "--format=tar",
+            "--output=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/source.tar",
+            "8fafdbd28cce6eabb0ec2072bb549beb1035a141"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "tar",
+            "-xf",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/source.tar",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/source"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3",
+            "git",
+            "apply",
+            "--check",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/patches/iwagumi-ggml-23b0202.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3",
+            "git",
+            "apply",
+            "--verbose",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/patches/iwagumi-ggml-23b0202.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3",
+            "git",
+            "apply",
+            "--check",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/patches/iwagumi-cpu-packed-weights.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3",
+            "git",
+            "apply",
+            "--verbose",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/patches/iwagumi-cpu-packed-weights.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/source"
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-fPIC",
+            "-c",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/tools/aarch64_glibc_math_compat.c",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/math-compat.o"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "-S",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/source",
+            "-B",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/build",
+            "-DCMAKE_SYSTEM_NAME=Linux",
+            "-DCMAKE_SYSTEM_PROCESSOR=aarch64",
+            "-DCMAKE_FIND_ROOT_PATH=/usr/aarch64-linux-gnu",
+            "-DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER",
+            "-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY",
+            "-DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY",
+            "-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY",
+            "-DCMAKE_DISABLE_FIND_PACKAGE_PkgConfig=ON",
+            "-DLIBDRM_INCLUDE_DIRS=/usr/aarch64-linux-gnu/include",
+            "-DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc",
+            "-DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_C_FLAGS=-march=armv8.2-a+dotprod+fp16",
+            "-DCMAKE_CXX_FLAGS=-march=armv8.2-a+dotprod+fp16",
+            "-DCMAKE_MODULE_LINKER_FLAGS=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/math-compat.o -Wl,--wrap=sqrtf -lm",
+            "-DIWAGUMI_BUILD_TESTS=OFF",
+            "-DIWAGUMI_BUILD_PACKAGE=OFF",
+            "-DIWAGUMI_WERROR=OFF",
+            "-DIWAGUMI_GGML_SOURCE_DIR=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-concat/source"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "--build",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/build",
+            "--target",
+            "ggml-iwagumi",
+            "-j",
+            "6"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O2",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/tools/test_iwagumi_buffers.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-concat/source/ggml/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-concat/source/ggml/src",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-concat/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-candidate-v3/test_iwagumi_buffers"
+          ],
+          "cwd": null
+        }
+      ]
+    },
+    "npu_diagnostic_failure": {
+      "iwagumi_revision": "8fafdbd28cce6eabb0ec2072bb549beb1035a141",
+      "ggml_revision": "23b0202a189c44a54625aadcb37a946dd1d6278d",
+      "source_worktree_ignored": true,
+      "source_archive_sha256": "3cd2431361fd9fa963d023c0d73db3d36954e3aafcaad3eb07cd4a5a2f4cbc0a",
+      "diagnostic_only": true,
+      "patches": [
+        {
+          "name": "iwagumi-ggml-23b0202.patch",
+          "sha256": "c2beabb8f6e869fa015fe379de433f6992428a63e551991492c5beb147556018"
+        },
+        {
+          "name": "iwagumi-cpu-packed-weights.patch",
+          "sha256": "785b0a58ab669d4112842b17a3ad3831f4da7cfc73b2644d6b429d2daf35c999"
+        }
+      ],
+      "tool_source_sha256": {
+        "build_iwagumi_backend.py": "ee87160748a3384d367cab4cd231dcae20c12faabe81b85d32909728b5529802",
+        "build_rk3588_backend.py": "366b25bceb3044bed9daeb5c1fb22003eaecf2b3da1a00cbc9d6ccce2ca94fb7",
+        "test_iwagumi_buffers.cpp": "a55db2ee1f6f15c4494880281322770039b30b49330379f1d416a225f30970bc",
+        "iwagumi_execute_failure.c": "2c77ba98223e9c5f57f04bc9f39dbc126d2aa064840315d828361310ffa737dd",
+        "aarch64_glibc_math_compat.c": "c035c5962c08d9f188815b179a18d8b6471a287e5000aee39f5a53e9c97e3cc1"
+      },
+      "adapter_source_sha256": "dddeabbf0a539a7298cbde202f153f3f297d9520e9bdbc95bd3c0a0f15d2e531",
+      "npu_module_sha256": "6db0a3ba41ef448b47b29be8eea9c05348003929a791d94a51d87601138f2ff9",
+      "test_binary_sha256": "1465f3095777247e433385241fccfd1abf31f5e8b12e19b30858849e7c3b4fab",
+      "compiler_version": "aarch64-linux-gnu-g++ (GCC) 16.2.0",
+      "commands": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/native-converter-research/iwagumi-source",
+            "archive",
+            "--format=tar",
+            "--output=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/source.tar",
+            "8fafdbd28cce6eabb0ec2072bb549beb1035a141"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "tar",
+            "-xf",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/source.tar",
+            "-C",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/source"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2",
+            "git",
+            "apply",
+            "--check",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/patches/iwagumi-ggml-23b0202.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2",
+            "git",
+            "apply",
+            "--verbose",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/patches/iwagumi-ggml-23b0202.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2",
+            "git",
+            "apply",
+            "--check",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/patches/iwagumi-cpu-packed-weights.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/source"
+        },
+        {
+          "command": [
+            "env",
+            "-u",
+            "GIT_DIR",
+            "-u",
+            "GIT_WORK_TREE",
+            "GIT_CEILING_DIRECTORIES=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2",
+            "git",
+            "apply",
+            "--verbose",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/patches/iwagumi-cpu-packed-weights.patch"
+          ],
+          "cwd": "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/source"
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-fPIC",
+            "-c",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/tools/aarch64_glibc_math_compat.c",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/math-compat.o"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-fPIC",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/source/include",
+            "-c",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/tools/iwagumi_execute_failure.c",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/execute-failure.o"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "-S",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/source",
+            "-B",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/build",
+            "-DCMAKE_SYSTEM_NAME=Linux",
+            "-DCMAKE_SYSTEM_PROCESSOR=aarch64",
+            "-DCMAKE_FIND_ROOT_PATH=/usr/aarch64-linux-gnu",
+            "-DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER",
+            "-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY",
+            "-DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY",
+            "-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY",
+            "-DCMAKE_DISABLE_FIND_PACKAGE_PkgConfig=ON",
+            "-DLIBDRM_INCLUDE_DIRS=/usr/aarch64-linux-gnu/include",
+            "-DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc",
+            "-DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_C_FLAGS=-march=armv8.2-a+dotprod+fp16",
+            "-DCMAKE_CXX_FLAGS=-march=armv8.2-a+dotprod+fp16",
+            "-DCMAKE_MODULE_LINKER_FLAGS=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/math-compat.o -Wl,--wrap=sqrtf -lm /home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/execute-failure.o -Wl,--wrap=iwa_execute_mul_mat",
+            "-DIWAGUMI_BUILD_TESTS=OFF",
+            "-DIWAGUMI_BUILD_PACKAGE=OFF",
+            "-DIWAGUMI_WERROR=OFF",
+            "-DIWAGUMI_GGML_SOURCE_DIR=/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-concat/source"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "cmake",
+            "--build",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/build",
+            "--target",
+            "ggml-iwagumi",
+            "-j",
+            "6"
+          ],
+          "cwd": null
+        },
+        {
+          "command": [
+            "aarch64-linux-gnu-g++",
+            "-O2",
+            "-std=c++17",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/tools/test_iwagumi_buffers.cpp",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-concat/source/ggml/include",
+            "-I",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-concat/source/ggml/src",
+            "-L",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/repro-kai-concat/lib",
+            "-Wl,-rpath,$ORIGIN/lib",
+            "-lggml",
+            "-lggml-base",
+            "-ldl",
+            "-pthread",
+            "-o",
+            "/home/lhx/Projects/rknn-llm-gui/gui/runs/rk3588-backend-20261019/packed-npu-injected-v2/test_iwagumi_buffers"
+          ],
+          "cwd": null
+        }
+      ]
+    }
+  },
+  "evidence_paths": {
+    "local": "gui/runs/rk3588-backend-20261019",
+    "board": "/home/lhx/rk3588-backend-20261019",
+    "final_abba": "packed-q8-final",
+    "nonkai_control": "packed-nonkai-control",
+    "legacy_kleidiai_failed_greedy_smoke": "packed-smoke",
+    "latest_npu_module": "packed-npu-candidate-v3/lib/libggml-iwagumi.so",
+    "diagnostic_npu_module": "packed-npu-injected-v2/lib/libggml-iwagumi.so"
+  },
+  "formal_final_abba": {
+    "date_utc": "2026-10-18T18:36:30.457392+00:00",
+    "kernel": "6.1.115-vendor-rk35xx",
+    "machine": "aarch64",
+    "order": [
+      "baseline",
+      "candidate",
+      "candidate",
+      "baseline"
+    ],
+    "tokens_equal": true,
+    "context": 1152,
+    "new_tokens": 16,
+    "diagnostic_only": false,
+    "command": [
+      "/usr/bin/python3",
+      "/home/lhx/rk3588-backend-20261019/run_llama_performance.py",
+      "--binary",
+      "/home/lhx/rk3588-backend-20261019/kai-preserve/benchmark_llama",
+      "--library-dir",
+      "/home/lhx/rk3588-backend-20261019/kai-preserve/lib",
+      "--configs",
+      "/home/lhx/rk3588-backend-20261019/packed-q8-final/configs.json",
+      "--cases",
+      "/home/lhx/rk3588-backend-20261019/combined-cases.tsv",
+      "--output",
+      "/home/lhx/rk3588-backend-20261019/packed-q8-final/raw",
+      "--context",
+      "1152",
+      "--new-tokens",
+      "16",
+      "--rounds",
+      "3",
+      "--warmups",
+      "1"
+    ],
+    "model_sha256": {
+      "/home/lhx/rk3588-opt-20261011/qwen35-0.8b-text-q8_0.gguf": "a7832f712a50ecae78d1495149c9fac8ac67fed8cb12791f84e3b31baad22182"
+    },
+    "case_sha256": "0f48dea0881b906a97b36b4d27c79827ba6e360c4d8a30bc227c3e47d7985e62",
+    "cpu_module_sha256": {
+      "baseline": "531e98ef2d637bee8f96e15572a826b6bffd49c8159be59c979e1e47c16fc04a",
+      "candidate": "7339d21f604749e984fa84aea89f484b59c8ca9adc21b3290ca9a22513d56d00"
+    },
+    "summary": {
+      "input512_variant0": {
+        "baseline": {
+          "count": 6,
+          "input_tokens": 512,
+          "ttft_ms": {
+            "median": 1937.5149999999999,
+            "min": 1912,
+            "max": 1948.29
+          },
+          "decode_events_tps": {
+            "median": 21.19175,
+            "min": 20.9841,
+            "max": 21.3678
+          },
+          "wall_ms": {
+            "median": 2648.065,
+            "min": 2617.98,
+            "max": 2658.66
+          }
+        },
+        "candidate": {
+          "count": 6,
+          "input_tokens": 512,
+          "ttft_ms": {
+            "median": 1946.975,
+            "min": 1928.72,
+            "max": 1958
+          },
+          "decode_events_tps": {
+            "median": 21.18935,
+            "min": 21.1297,
+            "max": 21.306
+          },
+          "wall_ms": {
+            "median": 2653.94,
+            "min": 2635.22,
+            "max": 2667.9
+          }
+        },
+        "speedup": {
+          "ttft": 0.9951411805493137,
+          "decode": 0.9998867483808559,
+          "wall": 0.9977863101652638
+        }
+      },
+      "input64_variant0": {
+        "baseline": {
+          "count": 6,
+          "input_tokens": 64,
+          "ttft_ms": {
+            "median": 279.9975,
+            "min": 277.383,
+            "max": 310.619
+          },
+          "decode_events_tps": {
+            "median": 21.5293,
+            "min": 21.2035,
+            "max": 21.7047
+          },
+          "wall_ms": {
+            "median": 976.725,
+            "min": 968.479,
+            "max": 1018.05
+          }
+        },
+        "candidate": {
+          "count": 6,
+          "input_tokens": 64,
+          "ttft_ms": {
+            "median": 286.5395,
+            "min": 280.097,
+            "max": 297.646
+          },
+          "decode_events_tps": {
+            "median": 21.428449999999998,
+            "min": 21.2829,
+            "max": 21.5331
+          },
+          "wall_ms": {
+            "median": 986.3330000000001,
+            "min": 981.974,
+            "max": 995.598
+          }
+        },
+        "speedup": {
+          "ttft": 0.9771689418038352,
+          "decode": 0.9953156860650368,
+          "wall": 0.9902588679482487
+        }
+      }
+    },
+    "npu_backend_sha256": "4b0564c80f53668d34c631bee735fbee79bb4a2ccfe4d38440e8d44bf7c6129b",
+    "npu_backend_sha256_by_variant": {
+      "baseline": "4b0564c80f53668d34c631bee735fbee79bb4a2ccfe4d38440e8d44bf7c6129b",
+      "candidate": "bfba7fc966aacee32072434fd25dbb10f140640f2f4a6f843e6d9de33d432ac3"
+    },
+    "sidecar_sha256": "3f0d21327599549f65bb36b29a68773a1f162ce667f820ea6d20487d9fe70241"
+  },
+  "formal_nonkai_control": {
+    "date_utc": "2026-10-18T18:14:44.131940+00:00",
+    "kernel": "6.1.115-vendor-rk35xx",
+    "machine": "aarch64",
+    "order": [
+      "baseline",
+      "candidate",
+      "candidate",
+      "baseline"
+    ],
+    "tokens_equal": true,
+    "context": 1152,
+    "new_tokens": 16,
+    "diagnostic_only": false,
+    "command": [
+      "/usr/bin/python3",
+      "/home/lhx/rk3588-backend-20261019/run_llama_performance.py",
+      "--binary",
+      "/home/lhx/rk3588-backend-20261019/kai-concat/benchmark_llama",
+      "--library-dir",
+      "/home/lhx/rk3588-backend-20261019/fresh-candidate/lib",
+      "--configs",
+      "/home/lhx/rk3588-backend-20261019/packed-nonkai-control/configs.json",
+      "--cases",
+      "/home/lhx/rk3588-backend-20261019/combined-cases.tsv",
+      "--output",
+      "/home/lhx/rk3588-backend-20261019/packed-nonkai-control/raw",
+      "--context",
+      "1152",
+      "--new-tokens",
+      "16",
+      "--rounds",
+      "3",
+      "--warmups",
+      "1"
+    ],
+    "model_sha256": {
+      "/home/lhx/rk3588-opt-20261011/qwen35-0.8b-text-q8_0.gguf": "a7832f712a50ecae78d1495149c9fac8ac67fed8cb12791f84e3b31baad22182"
+    },
+    "case_sha256": "0f48dea0881b906a97b36b4d27c79827ba6e360c4d8a30bc227c3e47d7985e62",
+    "cpu_module_sha256": {
+      "baseline": "531e98ef2d637bee8f96e15572a826b6bffd49c8159be59c979e1e47c16fc04a",
+      "candidate": "531e98ef2d637bee8f96e15572a826b6bffd49c8159be59c979e1e47c16fc04a"
+    },
+    "summary": {
+      "input512_variant0": {
+        "baseline": {
+          "count": 6,
+          "input_tokens": 512,
+          "ttft_ms": {
+            "median": 1934.585,
+            "min": 1926.8,
+            "max": 1945.53
+          },
+          "decode_events_tps": {
+            "median": 21.5318,
+            "min": 21.4609,
+            "max": 21.6941
+          },
+          "wall_ms": {
+            "median": 2632.85,
+            "min": 2618.23,
+            "max": 2643.84
+          }
+        },
+        "candidate": {
+          "count": 6,
+          "input_tokens": 512,
+          "ttft_ms": {
+            "median": 1948.955,
+            "min": 1928,
+            "max": 1962.97
+          },
+          "decode_events_tps": {
+            "median": 21.46635,
+            "min": 21.1423,
+            "max": 21.8495
+          },
+          "wall_ms": {
+            "median": 2648.575,
+            "min": 2614.52,
+            "max": 2672.45
+          }
+        },
+        "speedup": {
+          "ttft": 0.9926268179614204,
+          "decode": 0.996960309867266,
+          "wall": 0.9940628451148259
+        }
+      },
+      "input64_variant0": {
+        "baseline": {
+          "count": 6,
+          "input_tokens": 64,
+          "ttft_ms": {
+            "median": 282.9605,
+            "min": 270.211,
+            "max": 303.798
+          },
+          "decode_events_tps": {
+            "median": 21.7777,
+            "min": 21.4926,
+            "max": 21.9726
+          },
+          "wall_ms": {
+            "median": 970.812,
+            "min": 968.002,
+            "max": 986.467
+          }
+        },
+        "candidate": {
+          "count": 6,
+          "input_tokens": 64,
+          "ttft_ms": {
+            "median": 277.403,
+            "min": 270.919,
+            "max": 284.022
+          },
+          "decode_events_tps": {
+            "median": 21.89355,
+            "min": 21.45,
+            "max": 22.254
+          },
+          "wall_ms": {
+            "median": 963.293,
+            "min": 951.637,
+            "max": 975.292
+          }
+        },
+        "speedup": {
+          "ttft": 1.020034029913159,
+          "decode": 1.0053196618559352,
+          "wall": 1.0078055171168065
+        }
+      }
+    },
+    "npu_backend_sha256": "4b0564c80f53668d34c631bee735fbee79bb4a2ccfe4d38440e8d44bf7c6129b",
+    "npu_backend_sha256_by_variant": {
+      "baseline": "4b0564c80f53668d34c631bee735fbee79bb4a2ccfe4d38440e8d44bf7c6129b",
+      "candidate": "e5bb06e8903fba5c421591cc01f605a171ed5da6be5f639875ce97c9119baaf8"
+    },
+    "sidecar_sha256": "3f0d21327599549f65bb36b29a68773a1f162ce667f820ea6d20487d9fe70241"
+  },
+  "formal_routing": [
+    {
+      "variant": "baseline",
+      "returncode": 0,
+      "official_runtime_mapped": false,
+      "routing": {
+        "eligible": 3500,
+        "admitted": 3500,
+        "offloaded": 3500,
+        "submit_chunks": 44136,
+        "real_submits": 3500,
+        "cpu_fallback": 0
+      }
+    },
+    {
+      "variant": "candidate",
+      "returncode": 0,
+      "official_runtime_mapped": false,
+      "routing": {
+        "eligible": 3500,
+        "admitted": 3500,
+        "offloaded": 3500,
+        "submit_chunks": 44136,
+        "real_submits": 3500,
+        "cpu_fallback": 0
+      }
+    },
+    {
+      "variant": "candidate",
+      "returncode": 0,
+      "official_runtime_mapped": false,
+      "routing": {
+        "eligible": 3500,
+        "admitted": 3500,
+        "offloaded": 3500,
+        "submit_chunks": 44136,
+        "real_submits": 3500,
+        "cpu_fallback": 0
+      }
+    },
+    {
+      "variant": "baseline",
+      "returncode": 0,
+      "official_runtime_mapped": false,
+      "routing": {
+        "eligible": 3500,
+        "admitted": 3500,
+        "offloaded": 3500,
+        "submit_chunks": 44136,
+        "real_submits": 3500,
+        "cpu_fallback": 0
+      }
+    }
+  ],
+  "sensors": {
+    "max_temperature_c": 65.615,
+    "max_rss_kib": 2686368,
+    "sampled_frequencies": {
+      "cpu4_freq": [
+        2256000
+      ],
+      "cpu6_freq": [
+        2304000
+      ],
+      "npu_freq": [
+        1000000000
+      ]
+    }
+  },
+  "numerical_diagnostics": {
+    "diagnostic_only": true,
+    "teacher_forced": true,
+    "comparisons": {
+      "adapter_control": {
+        "reference": "nonkai-baseline",
+        "candidate": "nonkai-candidate",
+        "cases": {
+          "input64_variant0": {
+            "bitwise_equal": true,
+            "steps": 16,
+            "vocabulary": 248320,
+            "top1_agreement": 16,
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "min_cosine": 1.0,
+            "reference_sha256": "acaa095445c3903cba6d25c04cd24342e9c2382907174e6ccaa676e063d6a721",
+            "candidate_sha256": "acaa095445c3903cba6d25c04cd24342e9c2382907174e6ccaa676e063d6a721",
+            "reference_predictions": [
+              99203,
+              98435,
+              332,
+              103836,
+              332,
+              3709,
+              96540,
+              98135,
+              131114,
+              96059,
+              99203,
+              96625,
+              99951,
+              3709,
+              95761,
+              101966
+            ],
+            "candidate_predictions": [
+              99203,
+              98435,
+              332,
+              103836,
+              332,
+              3709,
+              96540,
+              98135,
+              131114,
+              96059,
+              99203,
+              96625,
+              99951,
+              3709,
+              95761,
+              101966
+            ],
+            "differing_top1_steps_1based": []
+          },
+          "input512_variant0": {
+            "bitwise_equal": true,
+            "steps": 16,
+            "vocabulary": 248320,
+            "top1_agreement": 16,
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "min_cosine": 1.0,
+            "reference_sha256": "30a47b821cda0885e251cbb79b49c73c8683f287833e5adda5834601ebe4156d",
+            "candidate_sha256": "30a47b821cda0885e251cbb79b49c73c8683f287833e5adda5834601ebe4156d",
+            "reference_predictions": [
+              97149,
+              96347,
+              103853,
+              109120,
+              96621,
+              3709,
+              110121,
+              98290,
+              104252,
+              35760,
+              103836,
+              99516,
+              109333,
+              95793,
+              99163,
+              98676
+            ],
+            "candidate_predictions": [
+              97149,
+              96347,
+              103853,
+              109120,
+              96621,
+              3709,
+              110121,
+              98290,
+              104252,
+              35760,
+              103836,
+              99516,
+              109333,
+              95793,
+              99163,
+              98676
+            ],
+            "differing_top1_steps_1based": []
+          }
+        }
+      },
+      "packed_native_cpu_fallback": {
+        "reference": "kai-cpu",
+        "candidate": "kai-injected",
+        "cases": {
+          "input64_variant0": {
+            "bitwise_equal": true,
+            "steps": 16,
+            "vocabulary": 248320,
+            "top1_agreement": 16,
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "min_cosine": 1.0,
+            "reference_sha256": "40c1000a48a8f04d5603c602f6326be9d8403bd09aad064ea5e07759b4937f84",
+            "candidate_sha256": "40c1000a48a8f04d5603c602f6326be9d8403bd09aad064ea5e07759b4937f84",
+            "reference_predictions": [
+              99203,
+              98435,
+              101966,
+              103836,
+              332,
+              3709,
+              96540,
+              98135,
+              131114,
+              96059,
+              99203,
+              96625,
+              95726,
+              3709,
+              95761,
+              101966
+            ],
+            "candidate_predictions": [
+              99203,
+              98435,
+              101966,
+              103836,
+              332,
+              3709,
+              96540,
+              98135,
+              131114,
+              96059,
+              99203,
+              96625,
+              95726,
+              3709,
+              95761,
+              101966
+            ],
+            "differing_top1_steps_1based": []
+          },
+          "input512_variant0": {
+            "bitwise_equal": true,
+            "steps": 16,
+            "vocabulary": 248320,
+            "top1_agreement": 16,
+            "max_abs": 0.0,
+            "rmse": 0.0,
+            "min_cosine": 1.0,
+            "reference_sha256": "ba772c3040332552a2bc8ce5b53db4ae7396ed7704ff1a0d577b7fa3fa206e67",
+            "candidate_sha256": "ba772c3040332552a2bc8ce5b53db4ae7396ed7704ff1a0d577b7fa3fa206e67",
+            "reference_predictions": [
+              97149,
+              96347,
+              103853,
+              109120,
+              96621,
+              3709,
+              110121,
+              98290,
+              104252,
+              35760,
+              103836,
+              99516,
+              109333,
+              95793,
+              99163,
+              98676
+            ],
+            "candidate_predictions": [
+              97149,
+              96347,
+              103853,
+              109120,
+              96621,
+              3709,
+              110121,
+              98290,
+              104252,
+              35760,
+              103836,
+              99516,
+              109333,
+              95793,
+              99163,
+              98676
+            ],
+            "differing_top1_steps_1based": []
+          }
+        }
+      },
+      "legacy_kleidiai_hybrid": {
+        "reference": "nonkai-baseline",
+        "candidate": "kai-candidate",
+        "cases": {
+          "input64_variant0": {
+            "bitwise_equal": false,
+            "steps": 16,
+            "vocabulary": 248320,
+            "top1_agreement": 14,
+            "max_abs": 1.4032126665115356,
+            "rmse": 0.20722954238304808,
+            "min_cosine": 0.9967955562561502,
+            "reference_sha256": "acaa095445c3903cba6d25c04cd24342e9c2382907174e6ccaa676e063d6a721",
+            "candidate_sha256": "8f0b3830d0d86c71072009bfdc6e3ea8fd8346486441e5f33205d05d8c8f6aad",
+            "reference_predictions": [
+              99203,
+              98435,
+              332,
+              103836,
+              332,
+              3709,
+              96540,
+              98135,
+              131114,
+              96059,
+              99203,
+              96625,
+              99951,
+              3709,
+              95761,
+              101966
+            ],
+            "candidate_predictions": [
+              99203,
+              98435,
+              332,
+              103836,
+              332,
+              3709,
+              96540,
+              98135,
+              131114,
+              96059,
+              99203,
+              96625,
+              95726,
+              9616,
+              95761,
+              101966
+            ],
+            "differing_top1_steps_1based": [
+              13,
+              14
+            ]
+          },
+          "input512_variant0": {
+            "bitwise_equal": false,
+            "steps": 16,
+            "vocabulary": 248320,
+            "top1_agreement": 16,
+            "max_abs": 1.4785139560699463,
+            "rmse": 0.18745994123101267,
+            "min_cosine": 0.9962229971024121,
+            "reference_sha256": "30a47b821cda0885e251cbb79b49c73c8683f287833e5adda5834601ebe4156d",
+            "candidate_sha256": "29f0da520976a843d55e87631d88002961eabae83e208a281498fd9a0f647bcc",
+            "reference_predictions": [
+              97149,
+              96347,
+              103853,
+              109120,
+              96621,
+              3709,
+              110121,
+              98290,
+              104252,
+              35760,
+              103836,
+              99516,
+              109333,
+              95793,
+              99163,
+              98676
+            ],
+            "candidate_predictions": [
+              97149,
+              96347,
+              103853,
+              109120,
+              96621,
+              3709,
+              110121,
+              98290,
+              104252,
+              35760,
+              103836,
+              99516,
+              109333,
+              95793,
+              99163,
+              98676
+            ],
+            "differing_top1_steps_1based": []
+          }
+        }
+      }
+    }
+  },
+  "final_numerical_diagnostics": {
+    "preserved_final": {
+      "reference": "nonkai-baseline",
+      "candidate": "kai-preserve-final",
+      "cases": {
+        "input64_variant0": {
+          "bitwise_equal": true,
+          "comparison": "board cmp; SHA256 cross-check",
+          "steps": 16,
+          "vocabulary": 248320,
+          "logits_file_bytes": 15892480,
+          "reference_sha256": "acaa095445c3903cba6d25c04cd24342e9c2382907174e6ccaa676e063d6a721",
+          "candidate_sha256": "acaa095445c3903cba6d25c04cd24342e9c2382907174e6ccaa676e063d6a721"
+        },
+        "input512_variant0": {
+          "bitwise_equal": true,
+          "comparison": "board cmp; SHA256 cross-check",
+          "steps": 16,
+          "vocabulary": 248320,
+          "logits_file_bytes": 15892480,
+          "reference_sha256": "30a47b821cda0885e251cbb79b49c73c8683f287833e5adda5834601ebe4156d",
+          "candidate_sha256": "30a47b821cda0885e251cbb79b49c73c8683f287833e5adda5834601ebe4156d"
+        }
+      },
+      "diagnostic_only": true
+    },
+    "injected_final": {
+      "reference": "kai-cpu",
+      "candidate": "kai-injected-final",
+      "cases": {
+        "input64_variant0": {
+          "bitwise_equal": true,
+          "comparison": "board cmp; SHA256 cross-check",
+          "steps": 16,
+          "vocabulary": 248320,
+          "logits_file_bytes": 15892480,
+          "reference_sha256": "40c1000a48a8f04d5603c602f6326be9d8403bd09aad064ea5e07759b4937f84",
+          "candidate_sha256": "40c1000a48a8f04d5603c602f6326be9d8403bd09aad064ea5e07759b4937f84"
+        },
+        "input512_variant0": {
+          "bitwise_equal": true,
+          "comparison": "board cmp; SHA256 cross-check",
+          "steps": 16,
+          "vocabulary": 248320,
+          "logits_file_bytes": 15892480,
+          "reference_sha256": "ba772c3040332552a2bc8ce5b53db4ae7396ed7704ff1a0d577b7fa3fa206e67",
+          "candidate_sha256": "ba772c3040332552a2bc8ce5b53db4ae7396ed7704ff1a0d577b7fa3fa206e67"
+        }
+      },
+      "diagnostic_only": true
+    }
+  },
+  "hidden_requantization": {
+    "source": "ggml/src/ggml-cpu/kleidiai/kleidiai.cpp:repack",
+    "original": "Q8_0, independent FP16 scale per block of 32 elements",
+    "legacy_kleidiai": "dequantize, find per-row max, lround/clamp to [-127,127], per-row F32 scale",
+    "legacy_short_greedy_first_difference_1based": 13,
+    "mitigation": "Decline Q8_0 in KleidiAI extra-buffer admission; retain native blockwise CPU/CPU_REPACK",
+    "kleidiai_implicitly_enabled": false,
+    "explicit_patch_lists_override_default_safety_patch_selection": true
+  },
+  "tests": {
+    "host_unittest": {
+      "run": 45,
+      "passed": 42,
+      "skipped": 3
+    },
+    "board_legacy_packed_normal": 48,
+    "board_legacy_packed_capture": 48,
+    "board_preserving_normal": {
+      "tests": 36,
+      "skipped": 12,
+      "packed_types": 2,
+      "capture": false,
+      "bitwise": true
+    },
+    "board_preserving_capture": {
+      "tests": 36,
+      "skipped": 12,
+      "packed_types": 2,
+      "capture": true,
+      "bitwise": true
+    },
+    "guards": [
+      "trusted registry pointer identity",
+      "packed capture rejection with valid raw positive control",
+      "packed MoE rejection with valid raw positive control",
+      "foreign packed weight fails without output write",
+      "packed activations/output fail without output write"
+    ],
+    "fault_injection": "separate link-wrapped module; rejects every admitted NPU execute; complete logits match CPU owner",
+    "capture_files_created": 0
+  },
+  "latest_harness": {
+    "source_sha256": "3153ffc691b532ea9f4781dfa8aae172aef0dddc2bddaedf28ed5e8cff6fe2c1",
+    "binary_sha256": "9f39c28ba1811a9f787974e3a43a67c2d126e10a6fa09d15509ca4daa690af59",
+    "artifact_directory": "packed-buffer-preserve"
+  },
+  "probe": {
+    "source_sha256": "cd72d3684fa21387ebfab5e35f0aa9eadd422ff2aad4cf30d2b673281177ecb0",
+    "binary_sha256": "d88ce03dab5c7edc367b065e9ea6513beaba14efacaf3907613d42acafdc9d50",
+    "diagnostic_only": true,
+    "fixed_decode_tokens_sha256": "eb473da3de5b1cbda3527a8eaee66106f4a21a2bb44a5caae6c4ccd7b91d1757",
+    "compile_command": [
+      "aarch64-linux-gnu-g++",
+      "-O2",
+      "-std=c++17",
+      "tools/probe_llama_logits.cpp",
+      "-I",
+      "gui/runs/rk3588-backend-20261019/repro-kai-concat/source/include",
+      "-I",
+      "gui/runs/rk3588-backend-20261019/repro-kai-concat/source/ggml/include",
+      "-L",
+      "gui/runs/rk3588-backend-20261019/repro-kai-concat/lib",
+      "-Wl,-rpath,$ORIGIN/kai-concat/lib",
+      "-lllama",
+      "-lggml",
+      "-lggml-base",
+      "-ldl",
+      "-pthread",
+      "-o",
+      "gui/runs/rk3588-backend-20261019/probe_llama_logits"
+    ]
+  }
+}

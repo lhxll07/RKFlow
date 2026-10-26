@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+.migration-backup
+artifacts/
+build/
+third_party/*
+!third_party/README.md
+*.gguf
+*.rkllm
+*.rkplan
+*.soe
+*.so
+*.so.*
